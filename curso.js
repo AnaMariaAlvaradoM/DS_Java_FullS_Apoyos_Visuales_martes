@@ -38,7 +38,7 @@ window.CURSO = {
         {
           "titulo": "Integración Angular + Spring Boot y Consumo de APIs",
           "carpeta": "guias/modulo-02-integracion-full-stack/clase-01",
-          "guia": null
+          "guia": "guias/modulo-02-integracion-full-stack/clase-01/index.html"
         },
         {
           "titulo": "Autenticación con JWT y Manejo de Sesión",

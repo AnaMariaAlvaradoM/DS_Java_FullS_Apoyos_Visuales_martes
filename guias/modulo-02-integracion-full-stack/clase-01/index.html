@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="oscuro" data-tema-base="oscuro" data-empresa="dev-senior" data-paleta="caribe">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Ana Alvarado">
+  <meta name="copyright" content="© 2026 Ana Alvarado — Todos los derechos reservados">
+  <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+  <title>M2 C1 · Integración Angular + Spring Boot · Ana Alvarado</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&amp;family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/line-numbers/prism-line-numbers.min.css">
+  <link rel="stylesheet" href="anaestilos-v12.css">
+</head>
+<body>
+  <a class="skip-link" href="#apertura">Saltar al contenido</a>
+  <div class="topline" id="topline" aria-hidden="true"></div>
+  <div class="controls" aria-label="Controles">
+    <button class="ctrl" id="temaBtn" type="button" aria-label="Cambiar tema">☀</button>
+    <button class="ctrl" id="fullscreenBtn" type="button" aria-label="Pantalla completa">⛶</button>
+  </div>
+  <div class="shell" id="shell" data-collapsed="false">
+    <aside class="sidebar" aria-label="Índice de la clase">
+      <div class="sb-top"><span class="brand-mark">A</span><div class="sb-title"><b>Java Full Stack · Módulo 2</b><span>Clase 1 · Integración de APIs</span></div></div>
+      <button class="sb-toggle" id="collapseBtn" type="button" aria-label="Colapsar menú">‹</button>
+      <nav class="sb-nav" id="nav" aria-label="Secciones">
+        <a class="nav-item active" href="#portada"><span class="nav-index">00</span><span class="nav-label">Portada</span></a>
+        <span class="nav-group">Problema</span>
+        <a class="nav-item" href="#apertura"><span class="nav-index">01</span><span class="nav-label">El pedido que no se canceló</span></a>
+        <a class="nav-item" href="#objetivos"><span class="nav-index">02</span><span class="nav-label">Lo que lograrás hoy</span></a>
+        <span class="nav-group">Contrato de un endpoint</span>
+        <a class="nav-item" href="#contrato-concepto"><span class="nav-index">03</span><span class="nav-label">El menú entre dos programas</span></a>
+        <a class="nav-item" href="#contrato-backend"><span class="nav-index">04</span><span class="nav-label">Leer el backend</span></a>
+        <a class="nav-item" href="#contrato-angular"><span class="nav-index">05</span><span class="nav-label">El mismo contrato en Angular</span></a>
+        <a class="nav-item" href="#contrato-limites"><span class="nav-index">06</span><span class="nav-label">Rutas y errores del contrato</span></a>
+        <span class="nav-group">Endpoint que cambia datos</span>
+        <a class="nav-item" href="#delete-concepto"><span class="nav-index">07</span><span class="nav-label">Cambiar datos dice qué pasó</span></a>
+        <a class="nav-item" href="#delete-aplicacion"><span class="nav-index">08</span><span class="nav-label">Cancelar con 204 o 404</span></a>
+        <a class="nav-item" href="#delete-consecutivo"><span class="nav-index">09</span><span class="nav-label">Un número que nunca se repite</span></a>
+        <a class="nav-item" href="#delete-limites"><span class="nav-index">10</span><span class="nav-label">Borrar, conservar y distinguir</span></a>
+        <span class="nav-group">Sincronizar la pantalla</span>
+        <a class="nav-item" href="#sync-concepto"><span class="nav-index">11</span><span class="nav-label">Primero confirma el servidor</span></a>
+        <a class="nav-item" href="#sync-aplicacion"><span class="nav-index">12</span><span class="nav-label">Cancelar desde Angular</span></a>
+        <a class="nav-item" href="#sync-limites"><span class="nav-index">13</span><span class="nav-label">Pesimista u optimista</span></a>
+        <span class="nav-group">Cerrar</span>
+        <a class="nav-item" href="#practica"><span class="nav-index">14</span><span class="nav-label">Huella Amiga · Fase 5</span></a>
+        <a class="nav-item" href="#cierre"><span class="nav-index">15</span><span class="nav-label">Lo que cambia hoy</span></a>
+        <span class="nav-group">Consultar</span>
+        <a class="nav-item" href="#glosario"><span class="nav-index">16</span><span class="nav-label">Glosario</span></a>
+        <a class="nav-item" href="#documentacion"><span class="nav-index">17</span><span class="nav-label">Documentación</span></a>
+      </nav>
+      <div class="sb-prog"><div class="lbl"><span>Progreso</span><span id="progPct">0%</span></div><div class="track"><div class="fill" id="progFill"></div></div></div>
+    </aside>
+    <main class="main">
+      <header class="hero view" id="portada" data-accent="1">
+        <div class="hero-inner">
+          <div class="hero-copy">
+            <span class="eyebrow">Dev Senior · Java Full Stack · Módulo 2</span>
+            <h1 class="hero-title">Dos lados, un solo contrato</h1>
+            <p class="hero-lead">Lee y construye el acuerdo entre Angular y Spring Boot para listar, cancelar y mantener la pantalla sincronizada con el servidor.</p>
+            <div class="meta"><span class="pill" data-hot>Angular 22</span><span class="pill">Spring Boot 4.2</span><span class="pill">Consumo de APIs</span></div>
+          </div>
+          <figure class="hero-visual">
+            <img src="img/contrato-angular-springboot-cosecha-viva.png" alt="Un navegador con pedidos de productos agrícolas se conecta a un servidor mediante solicitudes y respuestas que confirman una cancelación.">
+            <figcaption class="hero-note">El frontend y el backend son dos programas distintos; el contrato HTTP hace que ambos digan lo mismo.</figcaption>
+          </figure>
+        </div>
+      </header>
+      <div class="content">
+
+        <section class="section view" id="apertura" data-accent="1" data-layout="canvas" data-escena="apertura" hidden>
+          <div class="sec-head"><span class="sec-n">El problema</span><h2 class="sec-t">El pedido desapareció del chat, no del reparto</h2><p class="sec-s">Cosecha Viva necesita ser dueña de su backend y decir la verdad en la pantalla cuando una cancelación falla.</p></div>
+          <div class="body">
+            <div class="micro-task"><span class="component-label">Recuerda</span><p class="micro-task-q">En Tarima, <code>EventosApi.listar()</code> devolvía un Observable. ¿Qué pasaba si la página nunca llamaba a <code>subscribe</code>?</p><details class="micro-reveal"><summary>Comprobar</summary><p class="micro-answer">La petición ni siquiera salía. Un Observable de <code>HttpClient</code> describe la petición, pero solo la envía cuando alguien se suscribe. Hoy lo vas a usar dos veces: para listar los pedidos y para cancelarlos.</p></details></div>
+            <article class="chat">
+              <div class="chat-head"><span class="chat-canal">WhatsApp · Cosecha Viva</span><span class="chat-contexto">lunes 30 de noviembre de 2026</span></div>
+              <ol class="chat-mensajes">
+                <li class="chat-msg"><span class="chat-avatar">J</span><span class="chat-autor">Julián <time>8:10 a. m.</time></span><p class="chat-texto">Equipo, ayer una señora de Chapinero canceló su pedido de fresas por WhatsApp, pero mi mamá no vio el mensaje y le mandamos el domicilio igual 😩</p></li>
+                <li class="chat-msg"><span class="chat-avatar">J</span><span class="chat-autor">Julián <time>8:12 a. m.</time></span><p class="chat-texto">Necesitamos que cada cliente vea sus pedidos en la página y los pueda <strong>cancelar</strong> él mismo.</p></li>
+                <li class="chat-msg"><span class="chat-avatar">J</span><span class="chat-autor">Julián <time>8:13 a. m.</time></span><p class="chat-texto">Y lo otro: el sistema que nos prestaron para la página lo apagan en enero. Queremos que el backend sea <strong>nuestro</strong>.</p></li>
+                <li class="chat-msg"><span class="chat-avatar">M</span><span class="chat-autor">Doña Marleny <time>8:20 a. m.</time></span><p class="chat-texto">Y que si algo falla, la página diga qué pasó. No que el pedido desaparezca y después llegue igual.</p></li>
+              </ol>
+            </article>
+          </div>
+        </section>
+
+        <section class="section view" id="objetivos" data-accent="1" data-layout="canvas" data-escena="objetivos" hidden>
+          <div class="sec-head"><span class="sec-n">Ruta de hoy</span><h2 class="sec-t">Lo que lograrás en esta sesión</h2></div>
+          <div class="body">
+            <div class="estado-proyecto" role="group" aria-label="El proyecto antes y después de la clase"><div class="estado-antes"><span class="component-label">Antes de hoy</span><p>Cosecha Viva tiene un backend que lista productos y recibe pedidos, pero nadie puede cancelar un pedido, y Angular todavía no muestra los pedidos.</p></div><div class="estado-flecha" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></div><div class="estado-despues"><span class="component-label">Al terminar</span><p>Cada cliente ve sus pedidos en <strong>Mis pedidos</strong> y los cancela desde la página; el pedido desaparece solo si el servidor lo confirmó, y si algo falla, la página dice qué pasó.</p></div></div>
+            <ol class="objetivos">
+              <li><div><p class="obj-texto"><strong>Explicar</strong> el contrato de un endpoint (método, ruta, código y cuerpo).</p><p class="obj-evidencia">lees <code>ProductoController</code> y dices, sin ejecutarlo, qué responde <code>GET /api/productos/99</code>.</p></div></li>
+              <li><div><p class="obj-texto"><strong>Construir</strong> un endpoint <code>DELETE</code> que responde <code>204</code> o <code>404</code> con el error en JSON.</p><p class="obj-evidencia">cancelas el mismo pedido dos veces con <code>curl</code> y ves <code>204</code> la primera y <code>404 {"mensaje":"Ese pedido no existe."}</code> la segunda.</p></div></li>
+              <li><div><p class="obj-texto"><strong>Construir</strong> una pantalla que se actualiza solo cuando el servidor confirma.</p><p class="obj-evidencia">cancelas desde Mis pedidos un pedido que ya no existe en el servidor y la página muestra el mensaje en lugar de quitarlo.</p></div></li>
+              <li><div><p class="obj-texto"><strong>Reconocer</strong> estos tres conceptos en un negocio distinto a Cosecha Viva.</p><p class="obj-evidencia">respondes las preguntas de transferencia de cada momento: un gimnasio, una aerolínea y una app de citas médicas.</p></div></li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="section view" id="contrato-concepto" data-accent="1" data-layout="canvas" data-escena="concepto" hidden>
+          <div class="sec-head"><span class="sec-n">Concepto · Contrato</span><h2 class="sec-t">Dos programas necesitan un acuerdo escrito</h2></div>
+          <div class="body">
+            <h3>3.1 · Para qué existe</h3>
+            <p>Una aplicación full stack tiene dos programas que corren en lugares distintos: uno en el navegador y otro en el servidor. No comparten variables ni objetos. Lo único que viaja entre ellos es texto por HTTP.</p>
+            <p>Si cada lado supone algo distinto, el error no aparece al compilar: aparece cuando una persona usa la página. El frontend pide <code>/pedido</code> y el servidor tenía <code>/pedidos</code>; el frontend espera <code>nombre</code> y el servidor manda <code>producto</code>. Nada avisa hasta que la pantalla sale vacía.</p>
+            <p>Por eso los dos lados necesitan un acuerdo escrito, igual de claro en los dos programas.</p>
+            <h3>3.2 · Qué es</h3>
+            <div class="definicion"><div class="def-tecnica"><span class="component-label">Definición técnica</span><p class="def-termino">Contrato de un endpoint</p><p>Es el acuerdo entre cliente y servidor sobre cuatro cosas: el <strong>método</strong> HTTP (<code>GET</code>, <code>POST</code>, <code>DELETE</code>…), la <strong>ruta</strong> (<code>/api/pedidos/7</code>), el <strong>código de estado</strong> de la respuesta (<code>200</code>, <code>404</code>…) y la forma del <strong>cuerpo</strong> (el JSON que va y el que vuelve).</p></div><div class="def-vida"><span class="component-label">En la vida real</span><p>Es el menú del restaurante. Dice qué se puede pedir, cómo se pide y qué llega a la mesa, tanto cuando hay como cuando no hay.</p><p>En un cajero automático: el botón “Retirar” (método), la cuenta que eliges (ruta), el mensaje “Transacción exitosa” o “Fondos insuficientes” (código) y los billetes con el recibo (cuerpo).</p></div></div>
+            <h3>3.3 · Míralo funcionar</h3>
+            <div class="micro-task"><span class="component-label">Predice</span><p class="micro-task-q">En el paso 2 el mesero va a pedir dos rutas: <code>/platos</code>, que la cocina publicó, y <code>/postres</code>, que no existe. Antes de ejecutarlo: ¿qué código de estado crees que recibe en cada una?</p><details class="micro-reveal"><summary>Comprobar</summary><p class="micro-answer"><code>200</code> en <code>/platos</code>, con el cuerpo <code>["Ajiaco","Tamal"]</code>, y <code>404</code> en <code>/postres</code>. El servidor no se cae ni se queda callado: responde con un código que dice “esa ruta no está en mi menú”.</p></details></div>
+            <article class="archivo">
+              <div class="archivo-ficha"><span class="archivo-accion">Crear · Ejemplo</span><span class="archivo-nombre">Menu.java</span><span class="archivo-ruta">ejemplos/contrato/</span></div>
+              <p class="archivo-intro">Este archivo muestra el contrato desde los dos lados en 27 líneas: arriba, una cocina que publica una ruta y decide código y cuerpo; abajo, un mesero que pide dos rutas e imprime lo que recibe.</p>
+              <div class="lectura"><div class="lectura-head"><span class="lectura-num">1</span><h3 class="lectura-titulo">Una cocina que publica un plato</h3><p class="lectura-proposito"><b>Necesidad:</b> empezar por el lado que responde. <b>Dónde va:</b> en <code>ejemplos/contrato/Menu.java</code>, archivo nuevo y vacío.</p></div><div class="lectura-cuerpo"><div class="code-block" data-role="fragment"><div class="code-head"><div><span class="code-context">Líneas 1–15</span></div></div><pre class="line-numbers" data-start="1"><code class="language-java">import com.sun.net.httpserver.HttpServer;
+import java.net.InetSocketAddress;
+
+public class Menu {
+    public static void main(String[] args) throws Exception {
+        HttpServer cocina = HttpServer.create(new InetSocketAddress(8090), 0);
+        cocina.createContext("/platos", intercambio -&gt; {
+            byte[] cuerpo = "[\"Ajiaco\",\"Tamal\"]".getBytes();
+            intercambio.sendResponseHeaders(200, cuerpo.length);
+            intercambio.getResponseBody().write(cuerpo);
+            intercambio.close();
+        });
+        cocina.start();
+    }
+}</code></pre></div><ol class="notas">
+                <li class="nota" data-lineas="1-2"><div class="nota-cabeza"><span class="nota-lineas">L1–2</span><code class="nota-codigo">los import</code></div><p><code>HttpServer</code> es un servidor HTTP pequeño que viene dentro del JDK, y <code>InetSocketAddress</code> representa “en qué puerto escucho”. Java exige importar una clase de otro paquete antes de usarla por su nombre corto.</p></li>
+                <li class="nota" data-lineas="4-5"><div class="nota-cabeza"><span class="nota-lineas">L4–5</span><code class="nota-codigo">public class Menu y main</code></div><p>Cuando ejecutas un archivo suelto con <code>java</code>, Java arranca la primera clase del archivo y busca su <code>main</code> con esta firma exacta. <code>throws Exception</code> avisa que este <code>main</code> puede lanzar errores de red sin atraparlos.</p></li>
+                <li class="nota" data-lineas="6-7"><div class="nota-cabeza"><span class="nota-lineas">L6–7</span><code class="nota-codigo">HttpServer.create y createContext</code></div><p>Crea la cocina en el puerto <code>8090</code> y escribe una línea del contrato: la ruta <code>/platos</code>. <code>intercambio</code> trae la petición que llegó y la respuesta que vas a enviar.</p></li>
+                <li class="nota" data-lineas="8-11"><div class="nota-cabeza"><span class="nota-lineas">L8–11</span><code class="nota-codigo">cuerpo, código y cierre</code></div><p>El cuerpo es un JSON convertido a bytes. Después envía el código <code>200</code>, escribe el cuerpo y cierra el intercambio; sin <code>close()</code> el cliente se queda esperando.</p></li>
+                <li class="nota" data-lineas="13"><div class="nota-cabeza"><span class="nota-lineas">L13</span><code class="nota-codigo">cocina.start()</code></div><p>Prende la cocina. Desde aquí el programa queda escuchando: no termina solo.</p></li>
+              </ol></div></div>
+              <div class="active-build"><div class="build-step"><span class="build-step-index">▶</span><div class="build-step-copy"><h3 class="build-step-title">Pruébalo</h3><div class="consola"><div class="consola-head">Ejecución</div><ol><li class="in">java ejemplos/contrato/Menu.java</li><li class="out">Navegador: http://localhost:8090/platos</li><li class="out">["Ajiaco","Tamal"]</li></ol></div><p>Prueba también <code>http://localhost:8090/postres</code>: el navegador muestra <code>404 Not Found</code>. Detén el programa con <code>Ctrl + C</code>.</p></div></div></div>
+
+              <div class="lectura"><div class="lectura-head"><span class="lectura-num">2</span><h3 class="lectura-titulo">Un mesero que pide dos rutas</h3><p class="lectura-proposito"><b>Necesidad:</b> ver el contrato desde el lado que pide. <b>Dónde va:</b> dentro de <code>main</code>, después de <code>cocina.start();</code>.</p></div><div class="lectura-cuerpo"><div class="code-block" data-role="fragment"><div class="code-head"><div><span class="code-context">Líneas 14–21</span></div></div><pre class="line-numbers" data-start="14"><code class="language-java">
+        HttpClient mesero = HttpClient.newHttpClient();
+        for (String ruta : new String[] { "/platos", "/postres" }) {
+            HttpRequest pedido = HttpRequest.newBuilder(URI.create("http://localhost:8090" + ruta)).GET().build();
+            HttpResponse&lt;String&gt; respuesta = mesero.send(pedido, HttpResponse.BodyHandlers.ofString());
+            System.out.println("GET " + ruta + " -&gt; " + respuesta.statusCode() + " " + respuesta.body());
+        }
+        cocina.stop(0);</code></pre></div><ol class="notas">
+                <li class="nota" data-lineas="15"><div class="nota-cabeza"><span class="nota-lineas">L15</span><code class="nota-codigo">HttpClient mesero</code></div><p><code>HttpClient</code> es el cliente HTTP del JDK. Es el mismo papel que cumple <code>HttpClient</code> en Angular: el que pide.</p></li>
+                <li class="nota" data-lineas="16"><div class="nota-cabeza"><span class="nota-lineas">L16</span><code class="nota-codigo">for</code></div><p>Recorre dos rutas; el cuerpo se ejecuta una vez con <code>/platos</code> y después con <code>/postres</code>.</p></li>
+                <li class="nota" data-lineas="17"><div class="nota-cabeza"><span class="nota-lineas">L17</span><code class="nota-codigo">HttpRequest.newBuilder</code></div><p>Arma la petición con las dos piezas que pone el cliente: la ruta y el método <code>GET</code>.</p></li>
+                <li class="nota" data-lineas="18-19"><div class="nota-cabeza"><span class="nota-lineas">L18–19</span><code class="nota-codigo">send, statusCode y body</code></div><p>Envía la petición, espera la respuesta e imprime el código y el cuerpo que el cliente recibe.</p></li>
+                <li class="nota" data-lineas="21"><div class="nota-cabeza"><span class="nota-lineas">L21</span><code class="nota-codigo">cocina.stop(0)</code></div><p>Apaga la cocina para que el programa termine.</p></li>
+              </ol></div></div>
+              <div class="active-build"><div class="build-step"><span class="build-step-index">▶</span><div class="build-step-copy"><h3 class="build-step-title">Pruébalo</h3><p>No compila, y es lo esperado: <code>cannot find symbol</code> para <code>HttpClient</code>, <code>HttpRequest</code>, <code>URI</code> y <code>HttpResponse</code>. Java no conoce esas clases porque nadie las importó.</p></div></div></div>
+
+              <div class="lectura"><div class="lectura-head"><span class="lectura-num">3</span><h3 class="lectura-titulo">Lo que pide Java para hablar</h3><p class="lectura-proposito"><b>Necesidad:</b> traer las cuatro clases que el error señaló. <b>Dónde va:</b> debajo de <code>import java.net.InetSocketAddress;</code>.</p></div><div class="lectura-cuerpo"><div class="code-block" data-role="fragment"><div class="code-head"><div><span class="code-context">Líneas 3–6</span></div></div><pre class="line-numbers" data-start="3"><code class="language-java">import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;</code></pre></div><ol class="notas"><li class="nota" data-lineas="3"><div class="nota-cabeza"><span class="nota-lineas">L3</span><code class="nota-codigo">java.net.URI</code></div><p>Trae la clase que representa una dirección web bien formada.</p></li><li class="nota" data-lineas="4-6"><div class="nota-cabeza"><span class="nota-lineas">L4–6</span><code class="nota-codigo">java.net.http</code></div><p>Traen el cliente, la petición y la respuesta. Las tres viven en el paquete <code>java.net.http</code>, que existe desde Java 11.</p></li></ol></div></div>
+              <div class="active-build"><div class="build-step"><span class="build-step-index">▶</span><div class="build-step-copy"><h3 class="build-step-title">Pruébalo</h3><div class="consola"><div class="consola-head">Salida esperada</div><ol><li class="in">java ejemplos/contrato/Menu.java</li><li class="out">GET /platos -&gt; 200 ["Ajiaco","Tamal"]</li><li class="out">GET /postres -&gt; 404 &lt;h1&gt;404 Not Found&lt;/h1&gt;No context found for request</li></ol></div></div></div></div>
+              <div class="callout" data-tone="warning"><span class="callout-icon">!</span><div><h3>Quítala y mira</h3><p>En la línea 13 cambia <code>200</code> por <code>201</code> y ejecuta. El cuerpo es el mismo, pero el cliente ahora lee <code>201</code>. El código no lo inventa el cliente: lo decide el servidor.</p></div></div>
+              <details class="code-reveal" data-archivo="Menu.java"><summary><span><span class="code-reveal-title">Menu.java · archivo completo</span><span class="code-reveal-note">27 líneas · listo para copiar</span></span></summary><div class="code-reveal-body"><div class="code-block"><div class="code-head"><div><span class="code-context">Crear</span><span class="code-file">Menu.java</span></div><button class="copy-btn" type="button">Copiar archivo</button></div><pre class="line-numbers"><code class="language-java">import com.sun.net.httpserver.HttpServer;
+import java.net.InetSocketAddress;
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+
+public class Menu {
+    public static void main(String[] args) throws Exception {
+        HttpServer cocina = HttpServer.create(new InetSocketAddress(8090), 0);
+        cocina.createContext("/platos", intercambio -&gt; {
+            byte[] cuerpo = "[\"Ajiaco\",\"Tamal\"]".getBytes();
+            intercambio.sendResponseHeaders(200, cuerpo.length);
+            intercambio.getResponseBody().write(cuerpo);
+            intercambio.close();
+        });
+        cocina.start();
+
+        HttpClient mesero = HttpClient.newHttpClient();
+        for (String ruta : new String[] { "/platos", "/postres" }) {
+            HttpRequest pedido = HttpRequest.newBuilder(URI.create("http://localhost:8090" + ruta)).GET().build();
+            HttpResponse&lt;String&gt; respuesta = mesero.send(pedido, HttpResponse.BodyHandlers.ofString());
+            System.out.println("GET " + ruta + " -&gt; " + respuesta.statusCode() + " " + respuesta.body());
+        }
+        cocina.stop(0);
+    }
+}</code></pre></div></div></details>
+            </article>
+            <h3>3.4 · Cómo funciona por dentro</h3>
+            <div class="pipeline" role="group" aria-label="El cliente arma la petición y el servidor decide la respuesta"><div class="pipe-step"><span class="component-label">Cliente</span><h3>Arma la petición</h3><ul><li>GET /platos</li><li>GET /postres</li></ul></div><div class="pipe-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></div><div class="pipe-step" data-emphasis><span class="component-label">Servidor</span><h3>Busca la ruta</h3><ul><li>/platos → existe</li><li>/postres → no existe</li></ul></div><div class="pipe-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></div><div class="pipe-step"><span class="component-label">Respuesta</span><h3>Decide código y cuerpo</h3><ul><li>200 · ["Ajiaco","Tamal"]</li><li>404</li></ul></div></div>
+            <p>El contrato tiene dueños distintos: <strong>el cliente elige método y ruta; el servidor decide código y cuerpo</strong>. Entre los dos solo viaja texto.</p>
+            <h3>3.5 · Cómo reconocerlo</h3>
+            <p>Para cualquier interacción entre dos programas por HTTP, hazte cuatro preguntas: <strong>¿con qué método?, ¿a qué ruta?, ¿qué código vuelve en cada caso (también cuando falla)?, ¿qué forma tiene el cuerpo que va y el que vuelve?</strong> Si alguna no tiene respuesta escrita, el contrato está incompleto.</p>
+            <h3>3.6 · La misma idea en otros negocios</h3>
+            <div class="table-wrap"><table class="data-table"><caption>Un contrato en cuatro contextos</caption><thead><tr><th>Negocio</th><th>Método y ruta</th><th>Cuando sale bien</th><th>Cuando no</th></tr></thead><tbody><tr><td>Banco</td><td><code>GET /api/cuentas/123/saldo</code></td><td><code>200</code> · <code>{ "saldo": 850000 }</code></td><td><code>404</code> si la cuenta no existe</td></tr><tr><td>Cine</td><td><code>POST /api/funciones/7/boletas</code></td><td><code>201</code> · <code>{ "codigo": "CIN-88" }</code></td><td><code>400</code> si ya no hay sillas</td></tr><tr><td>Biblioteca</td><td><code>GET /api/libros?autor=Mutis</code></td><td><code>200</code> · lista de libros</td><td><code>200</code> · lista vacía (<code>[]</code>)</td></tr><tr><td>Droguería de barrio</td><td>Pedir “acetaminofén 500”</td><td>Te entregan la caja y la factura</td><td>“No lo tenemos”</td></tr></tbody></table></div>
+            <p>En el cine, el contrato dice que para comprar boletas se hace <code>POST</code> a la función, con un cuerpo que trae cuántas sillas quieres. Si sale bien, el servidor responde <code>201</code> con un código de reserva; si ya no hay sillas, responde <code>400</code> con un mensaje. La app y la página pueden ser de equipos distintos: mientras respeten el acuerdo, funcionan con el mismo backend.</p>
+          </div>
+        </section>
+
+        <section class="section view" id="contrato-backend" data-accent="1" data-layout="canvas" data-escena="construccion" hidden>
+          <div class="sec-head"><span class="sec-n">Aplicación · Contrato</span><h2 class="sec-t">Leer el backend como un menú</h2><p class="sec-s">Julián pidió que el backend sea de ellos y que cada cliente vea sus pedidos. Las dos necesidades dependen de leer y respetar el mismo contrato.</p></div>
+          <div class="body">
+            <h3>4.1 · Dónde estamos</h3>
+            <div class="code-block"><div class="code-head"><div><span class="code-context">Árbol del proyecto</span></div></div><pre><code class="language-plaintext">cosecha-viva/
+├── backend/      Spring Boot 4.2 · puerto 8080 · productos y pedidos en memoria
+├── frontend/     Angular 22 · puerto 4200 · se crea hoy
+└── ejemplos/     los ejemplos aislados de la clase (no son parte del producto)</code></pre></div>
+            <div class="table-wrap"><table class="data-table"><caption>Contrato del backend base</caption><thead><tr><th>Método</th><th>Ruta</th><th>Respuesta</th><th>Cuando falla</th></tr></thead><tbody><tr><td><code>GET</code></td><td><code>/api/productos</code></td><td><code>200</code> · los 4 productos</td><td>—</td></tr><tr><td><code>GET</code></td><td><code>/api/productos/{id}</code></td><td><code>200</code> · el producto</td><td><code>404</code> sin cuerpo</td></tr><tr><td><code>GET</code></td><td><code>/api/pedidos</code></td><td><code>200</code> · la lista</td><td>—</td></tr><tr><td><code>POST</code></td><td><code>/api/pedidos</code></td><td><code>201</code> · el pedido creado</td><td>—</td></tr></tbody></table></div>
+            <p>El backend sigue la arquitectura por capas: el <strong>controlador</strong> recibe la petición HTTP y decide el código; el <strong>servicio</strong> aplica las reglas del negocio; el <strong>repositorio</strong> guarda y busca los datos. Cada capa solo habla con la de abajo.</p>
+            <div class="pipeline" role="group" aria-label="Petición, controlador, servicio y repositorio"><div class="pipe-step"><span class="component-label">Entrada</span><h3>Petición HTTP</h3><ul><li>método + ruta</li></ul></div><div class="pipe-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></div><div class="pipe-step" data-emphasis><span class="component-label">Spring</span><h3>Controller → Service</h3><ul><li>contrato → reglas</li></ul></div><div class="pipe-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></div><div class="pipe-step"><span class="component-label">Datos</span><h3>Repositorio</h3><ul><li>lista en memoria</li></ul></div></div>
+
+            <h3>4.2 · Proyecto base</h3>
+            <article class="archivo"><div class="archivo-ficha" data-tipo="apoyo"><span class="archivo-accion">Apoyo</span><span class="archivo-nombre">pom.xml · application.properties · ApiApplication.java</span><span class="archivo-ruta">cosecha-viva/backend/</span></div><p class="archivo-intro"><code>pom.xml</code> fija Spring Boot <code>4.2.0</code>, Java <code>17</code> y <code>spring-boot-starter-webmvc</code>. <code>application.properties</code> fija el nombre y el puerto <code>8080</code>. <code>ApiApplication</code> arranca Spring y busca las clases anotadas dentro de <code>co.cosechaviva.api</code>.</p>
+              <details class="code-reveal" data-archivo="pom.xml"><summary><span><span class="code-reveal-title">pom.xml · archivo completo</span><span class="code-reveal-note">37 líneas · listo para copiar</span></span></summary><div class="code-reveal-body"><div class="code-block"><div class="code-head"><div><span class="code-context">Proyecto base</span><span class="code-file">pom.xml</span></div><button class="copy-btn" type="button">Copiar archivo</button></div><pre class="line-numbers"><code class="language-markup">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd"&gt;
+    &lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;
+    &lt;parent&gt;
+        &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+        &lt;artifactId&gt;spring-boot-starter-parent&lt;/artifactId&gt;
+        &lt;version&gt;4.2.0&lt;/version&gt;
+        &lt;relativePath/&gt;
+    &lt;/parent&gt;
+    &lt;groupId&gt;co.cosechaviva&lt;/groupId&gt;
+    &lt;artifactId&gt;api&lt;/artifactId&gt;
+    &lt;version&gt;1.0.0&lt;/version&gt;
+    &lt;name&gt;cosecha-viva-api&lt;/name&gt;
+    &lt;properties&gt;
+        &lt;java.version&gt;17&lt;/java.version&gt;
+    &lt;/properties&gt;
+    &lt;dependencies&gt;
+        &lt;dependency&gt;
+            &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+            &lt;artifactId&gt;spring-boot-starter-webmvc&lt;/artifactId&gt;
+        &lt;/dependency&gt;
+    &lt;/dependencies&gt;
+    &lt;build&gt;
+        &lt;plugins&gt;
+            &lt;plugin&gt;
+                &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+                &lt;artifactId&gt;spring-boot-maven-plugin&lt;/artifactId&gt;
+            &lt;/plugin&gt;
+        &lt;/plugins&gt;
+    &lt;/build&gt;
+&lt;/project&gt;</code></pre></div></div></details>
+              <details class="code-reveal" data-archivo="application.properties"><summary><span><span class="code-reveal-title">application.properties · archivo completo</span><span class="code-reveal-note">2 líneas · listo para copiar</span></span></summary><div class="code-reveal-body"><div class="code-block"><div class="code-head"><div><span class="code-context">Proyecto base</span><span class="code-file">application.properties</span></div><button class="copy-btn" type="button">Copiar archivo</button></div><pre class="line-numbers"><code class="language-properties">spring.application.name=cosecha-viva-api
+server.port=8080</code></pre></div></div></details>
+              <details class="code-reveal" data-archivo="ApiApplication.java"><summary><span><span class="code-reveal-title">ApiApplication.java · archivo completo</span><span class="code-reveal-note">12 líneas · listo para copiar</span></span></summary><div class="code-reveal-body"><div class="code-block"><div class="code-head"><div><span class="code-context">Proyecto base</span><span class="code-file">ApiApplication.java</span></div><button class="copy-btn" type="button">Copiar archivo</button></div><pre class="line-numbers"><code class="language-java">package co.cosechaviva.api;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class ApiApplication {
+    public static void main(String[] args) {
+        SpringApplication.run(ApiApplication.class, args);
+    }
+}</code></pre></div></div></details>
+            </article>
+
+            <h3>4.3 · El catálogo y su controlador</h3>
+            <article class="archivo"><div class="archivo-ficha" data-tipo="apoyo"><span class="archivo-accion">Proyecto base</span><span class="archivo-nombre">Producto.java · ProductoRepositorio.java</span><span class="archivo-ruta">src/main/java/co/cosechaviva/api/producto/</span></div><p class="archivo-intro"><code>Producto</code> es un <code>record</code>: sus cinco campos son exactamente las cinco llaves del JSON. El repositorio guarda cuatro productos en memoria, lista todos y busca por <code>id</code>.</p>
+              <details class="code-reveal" data-archivo="Producto.java"><summary><span><span class="code-reveal-title">Producto.java · archivo completo</span><span class="code-reveal-note">4 líneas · listo para copiar</span></span></summary><div class="code-reveal-body"><div class="code-block"><div class="code-head"><div><span class="code-context">Proyecto base</span><span class="code-file">Producto.java</span></div><button class="copy-btn" type="button">Copiar archivo</button></div><pre class="line-numbers"><code class="language-java">package co.cosechaviva.api.producto;
+
+public record Producto(int id, String nombre, String finca, int precio, String unidad) {
+}</code></pre></div></div></details>
+              <details class="code-reveal" data-archivo="ProductoRepositorio.java"><summary><span><span class="code-reveal-title">ProductoRepositorio.java · archivo completo</span><span class="code-reveal-note">24 líneas · listo para copiar</span></span></summary><div class="code-reveal-body"><div class="code-block"><div class="code-head"><div><span class="code-context">Proyecto base</span><span class="code-file">ProductoRepositorio.java</span></div><button class="copy-btn" type="button">Copiar archivo</button></div><pre class="line-numbers"><code class="language-java">package co.cosechaviva.api.producto;
+
+import java.util.List;
+import java.util.Optional;
+import org.springframework.stereotype.Repository;
+
+@Repository
+public class ProductoRepositorio {
+    private final List&lt;Producto&gt; productos = List.of(
+        new Producto(1, "Fresas", "Finca La Esperanza · Sibaté", 9000, "libra"),
+        new Producto(2, "Papa criolla", "Finca El Roble · Une", 4500, "libra"),
+        new Producto(3, "Cuajada", "Lácteos Doña Marleny · Ubaté", 12000, "unidad"),
+        new Producto(4, "Uchuvas", "Finca Los Arrayanes · Granada", 6000, "caja")
+    );
+
+    public List&lt;Producto&gt; listar() {
+        return productos;
+    }
+
+    public Optional&lt;Producto&gt; buscar(int id) {
+        return productos.stream().filter(producto -&gt; producto.id() == id).findFirst();
+    }
+}</code></pre></div></div></details>
+            </article>
+            <article class="archivo"><div class="archivo-ficha"><span class="archivo-accion">Leer</span><span class="archivo-nombre">ProductoController.java</span><span class="archivo-ruta">src/main/java/co/cosechaviva/api/producto/</span></div><p class="archivo-intro">Aquí el contrato del catálogo queda escrito en Java. Igual que la cocina de <code>Menu.java</code> decidía ruta, código y cuerpo a mano, Spring lo hace a partir de anotaciones.</p>
+              <div class="lectura"><div class="lectura-head"><span class="lectura-num">1</span><h3 class="lectura-titulo">Esta clase responde en /api/productos</h3><p class="lectura-proposito">Antes de responder, el archivo dice qué ruta atiende y de quién recibe los datos.</p></div><div class="lectura-cuerpo"><div class="code-block" data-role="fragment"><div class="code-head"><div><span class="code-context">Líneas 1–18</span></div></div><pre class="line-numbers" data-start="1"><code class="language-java">package co.cosechaviva.api.producto;
+
+import java.util.List;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@RequestMapping("/api/productos")
+public class ProductoController {
+
+    private final ProductoRepositorio repositorio;
+
+    public ProductoController(ProductoRepositorio repositorio) {
+        this.repositorio = repositorio;
+    }</code></pre></div><ol class="notas"><li class="nota" data-lineas="1"><div class="nota-cabeza"><span class="nota-lineas">L1</span><code class="nota-codigo">package</code></div><p>El controlador vive junto a <code>Producto</code> y su repositorio: el proyecto se organiza por tema del negocio.</p></li><li class="nota" data-lineas="3-8"><div class="nota-cabeza"><span class="nota-lineas">L3–8</span><code class="nota-codigo">imports</code></div><p>Traen las anotaciones de Spring MVC y <code>ResponseEntity</code>, la clase con la que se elige el código de estado.</p></li><li class="nota" data-lineas="10-11"><div class="nota-cabeza"><span class="nota-lineas">L10–11</span><code class="nota-codigo">@RestController y @RequestMapping</code></div><p>Spring atiende peticiones, convierte lo devuelto en JSON y fija la primera parte de la ruta para todos los métodos.</p></li><li class="nota" data-lineas="14"><div class="nota-cabeza"><span class="nota-lineas">L14</span><code class="nota-codigo">ProductoRepositorio</code></div><p>El controlador necesita los datos, pero no los guarda: se los pide al repositorio.</p></li><li class="nota" data-lineas="16-18"><div class="nota-cabeza"><span class="nota-lineas">L16–18</span><code class="nota-codigo">constructor</code></div><p>Spring busca el repositorio y lo entrega. Nadie escribe <code>new ProductoRepositorio()</code>: es inyección por constructor.</p></li></ol></div></div>
+              <div class="lectura"><div class="lectura-head"><span class="lectura-num">2</span><h3 class="lectura-titulo">Dos endpoints, dos contratos</h3><p class="lectura-proposito">La anotación pone método y ruta; lo que devuelve pone código y cuerpo.</p></div><div class="lectura-cuerpo"><div class="code-block" data-role="fragment"><div class="code-head"><div><span class="code-context">Líneas 20–30</span></div></div><pre class="line-numbers" data-start="20"><code class="language-java">    @GetMapping
+    public List&lt;Producto&gt; listar() {
+        return repositorio.listar();
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity&lt;Producto&gt; obtener(@PathVariable int id) {
+        return repositorio.buscar(id)
+            .map(ResponseEntity::ok)
+            .orElse(ResponseEntity.notFound().build());
+    }</code></pre></div><ol class="notas"><li class="nota" data-lineas="20-22"><div class="nota-cabeza"><span class="nota-lineas">L20–22</span><code class="nota-codigo">@GetMapping · listar</code></div><p><code>GET /api/productos</code>. Spring convierte la lista en JSON y responde <code>200</code> por defecto.</p></li><li class="nota" data-lineas="25"><div class="nota-cabeza"><span class="nota-lineas">L25</span><code class="nota-codigo">@GetMapping("/{id}")</code></div><p>Agrega un pedazo variable: <code>GET /api/productos/3</code>.</p></li><li class="nota" data-lineas="26"><div class="nota-cabeza"><span class="nota-lineas">L26</span><code class="nota-codigo">ResponseEntity y @PathVariable</code></div><p>Toma el valor de la ruta y devuelve un sobre con código y cuerpo.</p></li><li class="nota" data-lineas="27-29"><div class="nota-cabeza"><span class="nota-lineas">L27–29</span><code class="nota-codigo">map · orElse</code></div><p>Si encontró, responde <code>200</code> con el producto; si no, <code>404</code> sin cuerpo.</p></li></ol></div></div>
+              <details class="code-reveal" data-archivo="ProductoController.java"><summary><span><span class="code-reveal-title">ProductoController.java · archivo completo</span><span class="code-reveal-note">31 líneas · listo para copiar</span></span></summary><div class="code-reveal-body"><div class="code-block"><div class="code-head"><div><span class="code-context">Proyecto base</span><span class="code-file">ProductoController.java</span></div><button class="copy-btn" type="button">Copiar archivo</button></div><pre class="line-numbers"><code class="language-java">package co.cosechaviva.api.producto;
+
+import java.util.List;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@RequestMapping("/api/productos")
+public class ProductoController {
+    private final ProductoRepositorio repositorio;
+
+    public ProductoController(ProductoRepositorio repositorio) {
+        this.repositorio = repositorio;
+    }
+
+    @GetMapping
+    public List&lt;Producto&gt; listar() {
+        return repositorio.listar();
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity&lt;Producto&gt; obtener(@PathVariable int id) {
+        return repositorio.buscar(id)
+            .map(ResponseEntity::ok)
+            .orElse(ResponseEntity.notFound().build());
+    }
+}</code></pre></div></div></details>
+            </article>
+
+            <h3>4.4 · Pedidos: lo que llega y lo que sale</h3>
+            <article class="archivo"><div class="archivo-ficha" data-tipo="apoyo"><span class="archivo-accion">Proyecto base</span><span class="archivo-nombre">NuevoPedido.java · Pedido.java · PedidoService.java · PedidoController.java</span><span class="archivo-ruta">src/main/java/co/cosechaviva/api/pedido/</span></div><p class="archivo-intro"><code>NuevoPedido</code> trae lo que el cliente sabe: producto, cantidad y dirección. <code>Pedido</code> agrega lo que el servidor decide: <code>id</code>, nombre y total. El servicio aplica la regla y el controlador publica <code>GET</code> y <code>POST</code>.</p>
+              <div class="lectura"><div class="lectura-head"><span class="lectura-num">1</span><h3 class="lectura-titulo">Crear un pedido separa entrada y salida</h3><p class="lectura-proposito">El navegador no decide el número ni el total.</p></div><div class="lectura-cuerpo"><div class="code-block" data-role="fragment"><div class="code-head"><div><span class="code-context">PedidoService · líneas 23–30</span></div></div><pre class="line-numbers" data-start="23"><code class="language-java">    public Pedido crear(NuevoPedido nuevo) {
+        Producto producto = productos.buscar(nuevo.productoId()).orElseThrow();
+        long id = pedidos.size() + 1;
+        Pedido pedido = new Pedido(id, producto.nombre(), nuevo.cantidad(),
+            producto.precio() * nuevo.cantidad(), nuevo.direccion());
+        pedidos.add(pedido);
+        return pedido;
+    }</code></pre></div><ol class="notas"><li class="nota" data-lineas="24"><div class="nota-cabeza"><span class="nota-lineas">L24</span><code class="nota-codigo">buscar · orElseThrow</code></div><p>Busca el producto; si no existe, lanza un error. Hoy ese error termina en un <code>500</code>.</p></li><li class="nota" data-lineas="25"><div class="nota-cabeza"><span class="nota-lineas">L25</span><code class="nota-codigo">size() + 1</code></div><p>Numera con “cuántos hay, más uno”. Guarda esta línea en la memoria.</p></li><li class="nota" data-lineas="26-29"><div class="nota-cabeza"><span class="nota-lineas">L26–29</span><code class="nota-codigo">new Pedido · add · return</code></div><p>El servidor calcula el total, guarda el pedido y devuelve la forma completa con su número.</p></li></ol></div></div>
+              <details class="code-reveal" data-archivo="NuevoPedido.java"><summary><span><span class="code-reveal-title">NuevoPedido.java · archivo completo</span><span class="code-reveal-note">4 líneas</span></span></summary><div class="code-reveal-body"><div class="code-block"><div class="code-head"><div><span class="code-context">Proyecto base</span><span class="code-file">NuevoPedido.java</span></div><button class="copy-btn" type="button">Copiar archivo</button></div><pre class="line-numbers"><code class="language-java">package co.cosechaviva.api.pedido;
+
+public record NuevoPedido(int productoId, int cantidad, String direccion) {
+}</code></pre></div></div></details>
+              <details class="code-reveal" data-archivo="Pedido.java"><summary><span><span class="code-reveal-title">Pedido.java · archivo completo</span><span class="code-reveal-note">4 líneas</span></span></summary><div class="code-reveal-body"><div class="code-block"><div class="code-head"><div><span class="code-context">Proyecto base</span><span class="code-file">Pedido.java</span></div><button class="copy-btn" type="button">Copiar archivo</button></div><pre class="line-numbers"><code class="language-java">package co.cosechaviva.api.pedido;
+
+public record Pedido(long id, String producto, int cantidad, int total, String direccion) {
+}</code></pre></div></div></details>
+              <details class="code-reveal" data-archivo="PedidoService.java"><summary><span><span class="code-reveal-title">PedidoService.java · proyecto base</span><span class="code-reveal-note">31 líneas</span></span></summary><div class="code-reveal-body"><div class="code-block"><div class="code-head"><div><span class="code-context">Proyecto base</span><span class="code-file">PedidoService.java</span></div><button class="copy-btn" type="button">Copiar archivo</button></div><pre class="line-numbers"><code class="language-java">package co.cosechaviva.api.pedido;
+
+import co.cosechaviva.api.producto.Producto;
+import co.cosechaviva.api.producto.ProductoRepositorio;
+import java.util.List;
+import java.util.concurrent.CopyOnWriteArrayList;
+import org.springframework.stereotype.Service;
+
+@Service
+public class PedidoService {
+    private final ProductoRepositorio productos;
+    private final List&lt;Pedido&gt; pedidos = new CopyOnWriteArrayList&lt;&gt;();
+
+    public PedidoService(ProductoRepositorio productos) {
+        this.productos = productos;
+    }
+
+    public List&lt;Pedido&gt; listar() {
+        return pedidos;
+    }
+
+    public Pedido crear(NuevoPedido nuevo) {
+        Producto producto = productos.buscar(nuevo.productoId()).orElseThrow();
+        long id = pedidos.size() + 1;
+        Pedido pedido = new Pedido(id, producto.nombre(), nuevo.cantidad(),
+            producto.precio() * nuevo.cantidad(), nuevo.direccion());
+        pedidos.add(pedido);
+        return pedido;
+    }
+}</code></pre></div></div></details>
+              <details class="code-reveal" data-archivo="PedidoController.java"><summary><span><span class="code-reveal-title">PedidoController.java · proyecto base</span><span class="code-reveal-note">32 líneas</span></span></summary><div class="code-reveal-body"><div class="code-block"><div class="code-head"><div><span class="code-context">Proyecto base</span><span class="code-file">PedidoController.java</span></div><button class="copy-btn" type="button">Copiar archivo</button></div><pre class="line-numbers"><code class="language-java">package co.cosechaviva.api.pedido;
+
+import java.util.List;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@RequestMapping("/api/pedidos")
+public class PedidoController {
+    private final PedidoService servicio;
+
+    public PedidoController(PedidoService servicio) {
+        this.servicio = servicio;
+    }
+
+    @GetMapping
+    public List&lt;Pedido&gt; listar() {
+        return servicio.listar();
+    }
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public Pedido crear(@RequestBody NuevoPedido nuevo) {
+        return servicio.crear(nuevo);
+    }
+}</code></pre></div></div></details>
+            </article>
+
+            <h3>4.5 · Arrancar y comprobar</h3>
+            <div class="code-block" data-tipo="terminal"><div class="code-head"><div><span class="code-context">Terminal · cosecha-viva/backend/</span></div><button class="copy-btn" type="button">Copiar</button></div><pre><code class="language-bash">mvnw.cmd spring-boot:run
+# Mac/Linux: ./mvnw spring-boot:run</code></pre></div>
+            <div class="code-block" data-tipo="terminal"><div class="code-head"><div><span class="code-context">Terminal · Git Bash</span></div><button class="copy-btn" type="button">Copiar</button></div><pre><code class="language-bash">curl -i http://localhost:8080/api/productos/3
+curl -i http://localhost:8080/api/productos/99
+curl -i -X POST -H "Content-Type: application/json" -d '{"productoId":1,"cantidad":2,"direccion":"Cra 7 # 45-10"}' http://localhost:8080/api/pedidos
+curl -i -X POST -H "Content-Type: application/json" -d '{"productoId":3,"cantidad":1,"direccion":"Cl 63 # 11-20"}' http://localhost:8080/api/pedidos
+curl -i -X POST -H "Content-Type: application/json" -d '{"productoId":2,"cantidad":3,"direccion":"Av 68 # 22-05"}' http://localhost:8080/api/pedidos</code></pre></div>
+            <div class="consola"><div class="consola-head">Respuestas clave</div><ol><li class="out">GET /api/productos/3 → 200 · Cuajada</li><li class="out">GET /api/productos/99 → 404 · sin cuerpo</li><li class="out">POST /api/pedidos → 201 · pedidos 1, 2 y 3</li></ol></div>
+            <p><code>-X POST</code> elige el método, <code>-H</code> avisa que el cuerpo es JSON y <code>-d</code> lleva el cuerpo. Sin <code>Content-Type: application/json</code>, Spring responde <code>415</code>.</p>
+            <div class="momento-ia"><div class="momento-ia-head"><span class="momento-ia-titulo">Momento IA</span><span class="ia-nivel">Nivel 2 · Copiloto</span><span class="ia-herramienta">Chat navegador o Copilot VS Code</span></div><div class="momento-ia-body"><div class="ia-grid"><div><span class="component-label">Primero razonas tú</span><p>El contrato del <code>POST</code>: método, ruta, encabezado y las tres llaves del cuerpo (<code>productoId</code>, <code>cantidad</code>, <code>direccion</code>), con los nombres exactos de <code>NuevoPedido</code>.</p></div><div class="ia-no-delega"><span class="component-label">No se delega</span><p>Decidir qué llaves lleva el cuerpo. Eso lo dice el contrato, no la IA.</p></div></div><div class="code-block" data-tipo="prompt"><div class="code-head"><div><span class="code-context">Prompt sugerido</span><span class="code-file">Chat</span></div><button class="copy-btn" type="button">Copiar</button></div><pre><code class="language-plaintext">Estoy probando un backend Spring Boot en http://localhost:8080. El endpoint es POST /api/pedidos y recibe este JSON: {"productoId": número, "cantidad": número, "direccion": texto}. Dame tres comandos curl para PowerShell 7 en Windows que creen pedidos distintos (productoId entre 1 y 4) y muestren el código de estado. No me expliques curl, solo los comandos.</code></pre></div><div><span class="component-label">Cómo validar la respuesta</span><ul class="checklist"><li>Ejecuta cada comando: tienen que salir <code>201</code> y el pedido con su <code>id</code>.</li><li>Revisa que las llaves sean exactamente las de <code>NuevoPedido</code>.</li></ul></div></div></div>
+          </div>
+        </section>
+
+        <section class="section view" id="contrato-angular" data-accent="1" data-layout="canvas" data-escena="construccion" hidden>
+          <div class="sec-head"><span class="sec-n">Aplicación · Contrato</span><h2 class="sec-t">El mismo acuerdo en Angular</h2><p class="sec-s">El servicio concentra la ruta del backend; la página se suscribe, guarda la lista y muestra un estado a la vez.</p></div>
+          <div class="body">
+            <h3>5.1 · Crear el frontend</h3>
+            <div class="code-block" data-tipo="terminal"><div class="code-head"><div><span class="code-context">Terminal · cosecha-viva/</span></div><button class="copy-btn" type="button">Copiar</button></div><pre><code class="language-bash">ng new frontend --defaults --ssr=false --style=css</code></pre></div>
+            <h3>5.2 · Proxy y forma del pedido</h3>
+            <article class="archivo"><div class="archivo-ficha" data-tipo="apoyo"><span class="archivo-accion">Crear · Apoyo</span><span class="archivo-nombre">proxy.conf.json · pedido.ts</span><span class="archivo-ruta">frontend/ · src/app/models/</span></div><p class="archivo-intro">El proxy reenvía <code>/api</code> del puerto <code>4200</code> al <code>8080</code>. La interfaz TypeScript refleja los mismos cinco nombres del record Java.</p>
+              <details class="code-reveal" data-archivo="proxy.conf.json"><summary><span><span class="code-reveal-title">proxy.conf.json · archivo completo</span><span class="code-reveal-note">6 líneas</span></span></summary><div class="code-reveal-body"><div class="code-block"><div class="code-head"><div><span class="code-context">Crear</span><span class="code-file">proxy.conf.json</span></div><button class="copy-btn" type="button">Copiar archivo</button></div><pre class="line-numbers"><code class="language-json">{
+  "/api": {
+    "target": "http://localhost:8080",
+    "secure": false
+  }
+}</code></pre></div></div></details>
+              <details class="code-reveal" data-archivo="pedido.ts"><summary><span><span class="code-reveal-title">pedido.ts · archivo completo</span><span class="code-reveal-note">7 líneas</span></span></summary><div class="code-reveal-body"><div class="code-block"><div class="code-head"><div><span class="code-context">Crear</span><span class="code-file">pedido.ts</span></div><button class="copy-btn" type="button">Copiar archivo</button></div><pre class="line-numbers"><code class="language-typescript">export interface Pedido {
+  id: number;
+  producto: string;
+  cantidad: number;
+  total: number;
+  direccion: string;
+}</code></pre></div></div></details>
+            </article>
+            <h3>5.3 · Pedir la lista</h3>
+            <article class="archivo"><div class="archivo-ficha"><span class="archivo-accion">Crear</span><span class="archivo-nombre">pedidos-api.ts</span><span class="archivo-ruta">src/app/services/</span></div><p class="archivo-intro">Es el único lugar de Angular que sabe dónde vive el backend de pedidos. Hoy nace con <code>listar()</code>; después recibirá <code>cancelar()</code>.</p>
+              <div class="lectura"><div class="lectura-head"><span class="lectura-num">1</span><h3 class="lectura-titulo">Pedir la lista de pedidos</h3><p class="lectura-proposito"><b>Necesidad:</b> la página necesita la lista. <b>Dónde va:</b> archivo nuevo <code>src/app/services/pedidos-api.ts</code>.</p></div><div class="lectura-cuerpo"><div class="code-block" data-role="fragment"><div class="code-head"><div><span class="code-context">Líneas 1–14</span></div></div><pre class="line-numbers" data-start="1"><code class="language-typescript">import { HttpClient } from '@angular/common/http';
+import { Service, inject } from '@angular/core';
+import { Observable } from 'rxjs';
+import { Pedido } from '../models/pedido';
+
+@Service()
+export class PedidosApi {
+  private readonly http = inject(HttpClient);
+  private readonly url = '/api/pedidos';
+
+  listar(): Observable&lt;Pedido[]&gt; {
+    return this.http.get&lt;Pedido[]&gt;(this.url);
+  }
+}</code></pre></div><ol class="notas"><li class="nota" data-lineas="1-4"><div class="nota-cabeza"><span class="nota-lineas">L1–4</span><code class="nota-codigo">imports</code></div><p><code>HttpClient</code> hace peticiones; <code>Service</code> e <code>inject</code> crean e inyectan; <code>Observable</code> es el tipo; <code>Pedido</code> es la forma del contrato.</p></li><li class="nota" data-lineas="6"><div class="nota-cabeza"><span class="nota-lineas">L6</span><code class="nota-codigo">@Service()</code></div><p>Angular crea un solo <code>PedidosApi</code> para toda la aplicación.</p></li><li class="nota" data-lineas="8-9"><div class="nota-cabeza"><span class="nota-lineas">L8–9</span><code class="nota-codigo">http · url</code></div><p>Pide el cliente HTTP y escribe la ruta una sola vez; al ser relativa pasa por el proxy.</p></li><li class="nota" data-lineas="11-12"><div class="nota-cabeza"><span class="nota-lineas">L11–12</span><code class="nota-codigo">listar()</code></div><p>Hace <code>GET</code> y promete una lista de <code>Pedido</code>. La petición sale al suscribirse.</p></li></ol></div></div>
+              <details class="code-reveal" data-archivo="pedidos-api.ts"><summary><span><span class="code-reveal-title">pedidos-api.ts · como queda al terminar este momento</span><span class="code-reveal-note">14 líneas</span></span></summary><div class="code-reveal-body"><div class="code-block"><div class="code-head"><div><span class="code-context">Crear</span><span class="code-file">pedidos-api.ts</span></div><button class="copy-btn" type="button">Copiar archivo</button></div><pre class="line-numbers"><code class="language-typescript">import { HttpClient } from '@angular/common/http';
+import { Service, inject } from '@angular/core';
+import { Observable } from 'rxjs';
+import { Pedido } from '../models/pedido';
+
+@Service()
+export class PedidosApi {
+  private readonly http = inject(HttpClient);
+  private readonly url = '/api/pedidos';
+
+  listar(): Observable&lt;Pedido[]&gt; {
+    return this.http.get&lt;Pedido[]&gt;(this.url);
+  }
+}</code></pre></div></div></details>
+            </article>
+            <h3>5.4 · Mostrar Mis pedidos</h3>
+            <article class="archivo"><div class="archivo-ficha"><span class="archivo-accion">Crear</span><span class="archivo-nombre">mis-pedidos.ts · mis-pedidos.html</span><span class="archivo-ruta">src/app/pages/mis-pedidos/</span></div><p class="archivo-intro">La página pide la lista al crearse y maneja cargando, error, vacío y éxito. El mensaje de vacío aparece solo si no hubo error.</p>
+              <div class="lectura"><div class="lectura-head"><span class="lectura-num">1</span><h3 class="lectura-titulo">Una página que necesita pedidos</h3><p class="lectura-proposito">La página no sabe de URLs: pide los datos al servicio y guarda estados en signals.</p></div><div class="lectura-cuerpo"><div class="code-block" data-role="fragment"><div class="code-head"><div><span class="code-context">mis-pedidos.ts · líneas 1–28</span></div></div><pre class="line-numbers" data-start="1"><code class="language-typescript">import { Component, inject, signal } from '@angular/core';
+import { Pedido } from '../../models/pedido';
+import { PedidosApi } from '../../services/pedidos-api';
+
+@Component({
+  selector: 'app-mis-pedidos',
+  templateUrl: './mis-pedidos.html',
+})
+export class MisPedidos {
+  private readonly api = inject(PedidosApi);
+  pedidos = signal&lt;Pedido[]&gt;([]);
+  cargando = signal(true);
+  error = signal('');
+
+  constructor() {
+    this.api.listar().subscribe({
+      next: (lista) =&gt; {
+        this.pedidos.set(lista);
+        this.cargando.set(false);
+      },
+      error: () =&gt; {
+        this.error.set('No pudimos cargar tus pedidos. Intenta más tarde.');
+        this.cargando.set(false);
+      },
+    });
+  }
+}</code></pre></div><ol class="notas"><li class="nota" data-lineas="5-10"><div class="nota-cabeza"><span class="nota-lineas">L5–10</span><code class="nota-codigo">@Component e inject</code></div><p>Declara la página y le pide los datos al servicio, no a una URL.</p></li><li class="nota" data-lineas="11-13"><div class="nota-cabeza"><span class="nota-lineas">L11–13</span><code class="nota-codigo">signals</code></div><p><code>pedidos</code> empieza vacía, <code>cargando</code> en <code>true</code> y <code>error</code> vacío.</p></li><li class="nota" data-lineas="15-20"><div class="nota-cabeza"><span class="nota-lineas">L15–20</span><code class="nota-codigo">subscribe · next</code></div><p>Al suscribirse sale el <code>GET</code>. Si llega <code>200</code>, guarda la lista y apaga la carga.</p></li><li class="nota" data-lineas="21-24"><div class="nota-cabeza"><span class="nota-lineas">L21–24</span><code class="nota-codigo">error</code></div><p>Si falla, deja un mensaje y también apaga la carga; de otro modo la página quedaría cargando para siempre.</p></li></ol></div></div>
+              <div class="lectura"><div class="lectura-head"><span class="lectura-num">2</span><h3 class="lectura-titulo">Un estado a la vez</h3><p class="lectura-proposito">La plantilla distingue error, carga, vacío y lista.</p></div><div class="lectura-cuerpo"><div class="code-block" data-role="fragment"><div class="code-head"><div><span class="code-context">mis-pedidos.html · líneas 1–20</span></div></div><pre class="line-numbers" data-start="1"><code class="language-html">&lt;h2&gt;Mis pedidos&lt;/h2&gt;
+
+@if (error()) {
+  &lt;p role="alert"&gt;{{ error() }}&lt;/p&gt;
+}
+
+@if (cargando()) {
+  &lt;p&gt;Cargando tus pedidos…&lt;/p&gt;
+} @else if (pedidos().length === 0 &amp;&amp; !error()) {
+  &lt;p&gt;No tienes pedidos activos.&lt;/p&gt;
+} @else {
+  &lt;ul&gt;
+    @for (pedido of pedidos(); track pedido.id) {
+      &lt;li&gt;
+        &lt;strong&gt;#{{ pedido.id }} · {{ pedido.producto }}&lt;/strong&gt;
+        × {{ pedido.cantidad }} · ${{ pedido.total }} · {{ pedido.direccion }}
+      &lt;/li&gt;
+    }
+  &lt;/ul&gt;
+}</code></pre></div><ol class="notas"><li class="nota" data-lineas="3-5"><div class="nota-cabeza"><span class="nota-lineas">L3–5</span><code class="nota-codigo">error</code></div><p>Va arriba y aparte; <code>role="alert"</code> hace que un lector de pantalla lo anuncie.</p></li><li class="nota" data-lineas="7-10"><div class="nota-cabeza"><span class="nota-lineas">L7–10</span><code class="nota-codigo">cargando · vacío</code></div><p>“No tienes pedidos” aparece solo si la lista llegó vacía y no hubo error.</p></li><li class="nota" data-lineas="13-17"><div class="nota-cabeza"><span class="nota-lineas">L13–17</span><code class="nota-codigo">@for · track pedido.id</code></div><p>Pinta una fila por pedido y usa el <code>id</code> que el servidor hace único.</p></li></ol></div></div>
+              <details class="code-reveal" data-archivo="mis-pedidos.ts"><summary><span><span class="code-reveal-title">mis-pedidos.ts · primera versión completa</span><span class="code-reveal-note">28 líneas</span></span></summary><div class="code-reveal-body"><div class="code-block"><div class="code-head"><div><span class="code-context">Crear</span><span class="code-file">mis-pedidos.ts</span></div><button class="copy-btn" type="button">Copiar archivo</button></div><pre class="line-numbers"><code class="language-typescript">import { Component, inject, signal } from '@angular/core';
+import { Pedido } from '../../models/pedido';
+import { PedidosApi } from '../../services/pedidos-api';
+
+@Component({
+  selector: 'app-mis-pedidos',
+  templateUrl: './mis-pedidos.html',
+})
+export class MisPedidos {
+  private readonly api = inject(PedidosApi);
+  pedidos = signal&lt;Pedido[]&gt;([]);
+  cargando = signal(true);
+  error = signal('');
+
+  constructor() {
+    this.api.listar().subscribe({
+      next: (lista) =&gt; {
+        this.pedidos.set(lista);
+        this.cargando.set(false);
+      },
+      error: () =&gt; {
+        this.error.set('No pudimos cargar tus pedidos. Intenta más tarde.');
+        this.cargando.set(false);
+      },
+    });
+  }
+}</code></pre></div></div></details>
+              <details class="code-reveal" data-archivo="mis-pedidos.html"><summary><span><span class="code-reveal-title">mis-pedidos.html · primera versión completa</span><span class="code-reveal-note">20 líneas</span></span></summary><div class="code-reveal-body"><div class="code-block"><div class="code-head"><div><span class="code-context">Crear</span><span class="code-file">mis-pedidos.html</span></div><button class="copy-btn" type="button">Copiar archivo</button></div><pre class="line-numbers"><code class="language-html">&lt;h2&gt;Mis pedidos&lt;/h2&gt;
+
+@if (error()) {
+  &lt;p role="alert"&gt;{{ error() }}&lt;/p&gt;
+}
+
+@if (cargando()) {
+  &lt;p&gt;Cargando tus pedidos…&lt;/p&gt;
+} @else if (pedidos().length === 0 &amp;&amp; !error()) {
+  &lt;p&gt;No tienes pedidos activos.&lt;/p&gt;
+} @else {
+  &lt;ul&gt;
+    @for (pedido of pedidos(); track pedido.id) {
+      &lt;li&gt;
+        &lt;strong&gt;#{{ pedido.id }} · {{ pedido.producto }}&lt;/strong&gt;
+        × {{ pedido.cantidad }} · ${{ pedido.total }} · {{ pedido.direccion }}
+      &lt;/li&gt;
+    }
+  &lt;/ul&gt;
+}</code></pre></div></div></details>
+            </article>
+            <h3>5.5 · Ruta y salida</h3>
+            <article class="archivo"><div class="archivo-ficha" data-tipo="apoyo"><span class="archivo-accion">Editar · Apoyo</span><span class="archivo-nombre">app.routes.ts · app.html</span><span class="archivo-ruta">src/app/</span></div><p class="archivo-intro"><code>/mis-pedidos</code> es una ruta de página y <code>/api/pedidos</code> una ruta de datos. El <code>router-outlet</code> es el hueco donde Angular pinta la página actual.</p>
+              <details class="code-reveal" data-archivo="app.routes.ts"><summary><span><span class="code-reveal-title">app.routes.ts · archivo completo</span><span class="code-reveal-note">7 líneas</span></span></summary><div class="code-reveal-body"><div class="code-block"><div class="code-head"><div><span class="code-context">Editar</span><span class="code-file">app.routes.ts</span></div><button class="copy-btn" type="button">Copiar archivo</button></div><pre class="line-numbers"><code class="language-typescript">import { Routes } from '@angular/router';
+import { MisPedidos } from './pages/mis-pedidos/mis-pedidos';
+
+export const routes: Routes = [
+  { path: 'mis-pedidos', component: MisPedidos },
+  { path: '', redirectTo: 'mis-pedidos', pathMatch: 'full' },
+];</code></pre></div></div></details>
+              <details class="code-reveal" data-archivo="app.html"><summary><span><span class="code-reveal-title">app.html · archivo completo</span><span class="code-reveal-note">6 líneas · reemplaza todo</span></span></summary><div class="code-reveal-body"><div class="code-block"><div class="code-head"><div><span class="code-context">Reemplazar</span><span class="code-file">app.html</span></div><button class="copy-btn" type="button">Copiar archivo</button></div><pre class="line-numbers"><code class="language-html">&lt;header&gt;
+  &lt;h1&gt;Cosecha Viva&lt;/h1&gt;
+&lt;/header&gt;
+&lt;main&gt;
+  &lt;router-outlet /&gt;
+&lt;/main&gt;</code></pre></div></div></details>
+            </article>
+            <div class="code-block" data-tipo="terminal"><div class="code-head"><div><span class="code-context">Terminal · cosecha-viva/frontend/</span></div><button class="copy-btn" type="button">Copiar</button></div><pre><code class="language-bash">ng serve --proxy-config proxy.conf.json</code></pre></div>
+            <div class="checkpoint"><span class="component-label">Checkpoint</span><h3>El mismo contrato existe en ambos lados.</h3><p><code>http://localhost:4200/mis-pedidos</code> muestra los tres pedidos y la pestaña Red registra <code>GET /api/pedidos</code> con <code>200</code>.</p></div>
+          </div>
+        </section>
+
+        <section class="section view" id="contrato-limites" data-accent="1" data-layout="canvas" data-escena="concepto" hidden>
+          <div class="sec-head"><span class="sec-n">Límites · Contrato</span><h2 class="sec-t">No toda ruta pertenece al mismo programa</h2></div>
+          <div class="body">
+            <h3>6.1 · Cuándo no usarlo</h3><p>Un contrato HTTP existe para que dos programas separados se entiendan. Si el código que pide y el que responde viven en la misma aplicación, se usa una llamada a un método, que el compilador revisa. Tampoco hace falta un endpoint para algo que solo vive en la pantalla, como abrir un menú o filtrar una lista que ya llegó.</p>
+            <h3>6.2 · Con qué se confunde</h3><p><strong>La ruta de la API y la ruta de la página.</strong> <code>/mis-pedidos</code> es una ruta del router de Angular: dice qué página pintar. <code>/api/pedidos</code> es una ruta del backend: dice qué datos responder.</p>
+            <div class="table-wrap"><table class="data-table"><caption>Dos menús distintos</caption><thead><tr><th></th><th>Ruta de la página</th><th>Ruta de la API</th></tr></thead><tbody><tr><td>Ejemplo</td><td><code>/mis-pedidos</code></td><td><code>/api/pedidos</code></td></tr><tr><td>Dónde se declara</td><td><code>app.routes.ts</code></td><td><code>@RequestMapping</code> / <code>@GetMapping</code></td></tr><tr><td>Quién la atiende</td><td>Router de Angular</td><td>Spring</td></tr><tr><td>Qué devuelve</td><td>Una pantalla</td><td>JSON y un código</td></tr></tbody></table></div>
+            <h3>6.3 · Errores frecuentes</h3><div class="cards"><div class="card"><b>Ruta que no existe</b><p><code>/api/pedido</code> sin la “s” responde <code>404</code>. Compara la pestaña Red con <code>@RequestMapping</code>.</p></div><div class="card"><b>Backend apagado</b><p>El proxy devuelve <code>502</code> y registra <code>ECONNREFUSED</code>. Arranca el backend.</p></div><div class="card"><b>Nombres distintos</b><p>Si Java manda <code>nombreProducto</code> y TypeScript espera <code>producto</code>, la fila queda vacía sin error. Mira el cuerpo real.</p></div></div>
+            <h3>6.4 · Conexión</h3><p>El contrato es lo que ya usabas en Tarima sin ver el otro lado. Hoy lo leíste en Spring (<code>@RequestMapping</code>, <code>@GetMapping</code>, <code>ResponseEntity</code>) y en Angular (<code>PedidosApi</code>, <code>Pedido</code>). Falta lo que pidió Julián de verdad: <strong>cancelar</strong>.</p>
+            <div class="socratica"><span class="component-label">Para pensar</span><p class="socratica-q">Un gimnasio tiene una app para reservar clases de spinning. La app muestra el horario y deja reservar un cupo. Escribe el contrato de esos dos endpoints: método, ruta, código cuando sale bien y código cuando la clase no existe.</p><details class="reveal"><summary>Ver respuesta</summary><div class="reveal-body"><p class="lead-answer">Ver el horario: <code>GET /api/clases</code>, <code>200</code> con la lista. Reservar: <code>POST /api/clases/{id}/reservas</code>, <code>201</code> con la reserva creada, y <code>404</code> si la clase no existe.</p></div></details></div>
+          </div>
+        </section>
+
+        <section class="section view" id="delete-concepto" data-accent="1" data-layout="canvas" data-escena="concepto" hidden>
+          <div class="sec-head"><span class="sec-n">Concepto · Cambiar datos</span><h2 class="sec-t">La respuesta dice si el cambio ocurrió</h2></div>
+          <div class="body">
+            <h3>7.1 · Para qué existe</h3><p>Un <code>GET</code> se puede repetir mil veces sin consecuencias: pregunta y ya. Un endpoint que <strong>cambia</strong> datos es distinto: después de ejecutarlo, el servidor ya no es el mismo. Por eso la respuesta tiene que contar qué pasó con el cambio.</p><p>Si el servidor responde lo mismo en todos los casos, el cliente queda a ciegas. Y cuando algo no se puede hacer, al cliente no le sirve solo un número: necesita una frase que pueda mostrar.</p>
+            <h3>7.2 · Qué es</h3><div class="definicion"><div class="def-tecnica"><span class="component-label">Definición técnica</span><p class="def-termino">Un endpoint que cambia datos</p><p>Usa un método que no es de solo lectura (<code>POST</code>, <code>PUT</code>, <code>PATCH</code>, <code>DELETE</code>). Para eliminar: <code>DELETE /api/pedidos/7</code>; si eliminó, <code>204 No Content</code>; si no existe, <code>404 Not Found</code> con <code>{ "mensaje": "Ese pedido no existe." }</code>.</p></div><div class="def-vida"><span class="component-label">En la vida real</span><p>Cancelar una cita médica por teléfono. Si existe, te dicen “cancelada”. Si te equivocaste de fecha, te dicen “no tengo ninguna cita suya ese día”: no te dicen “cancelada” para quedar bien.</p></div></div>
+            <h3>7.3 · Míralo funcionar</h3><div class="micro-task"><span class="component-label">Predice</span><p class="micro-task-q">El programa va a pedir <code>DELETE /libros/2</code> dos veces seguidas. ¿Qué crees que responde cada vez y qué libros quedan?</p><details class="micro-reveal"><summary>Comprobar</summary><p class="micro-answer">La primera vez <code>204</code> y queda solo Rayuela. La segunda <code>404</code> con <code>{"mensaje":"Ese libro no existe."}</code>, y sigue quedando solo Rayuela.</p></details></div>
+            <article class="archivo"><div class="archivo-ficha"><span class="archivo-accion">Crear · Ejemplo</span><span class="archivo-nombre">Estante.java</span><span class="archivo-ruta">ejemplos/borrar/</span></div><p class="archivo-intro">Un estante con dos libros y un método <code>delete</code> decide qué respondería el servidor. Importa la decisión, no el transporte.</p>
+              <div class="lectura"><div class="lectura-head"><span class="lectura-num">1</span><h3 class="lectura-titulo">Un estante con dos libros</h3><p class="lectura-proposito"><b>Necesidad:</b> antes de borrar hace falta algo que borrar. <b>Dónde va:</b> archivo nuevo <code>ejemplos/borrar/Estante.java</code>.</p></div><div class="lectura-cuerpo"><div class="code-block" data-role="fragment"><div class="code-head"><div><span class="code-context">Líneas 1–10</span></div></div><pre class="line-numbers" data-start="1"><code class="language-java">import java.util.HashMap;
+import java.util.Map;
+
+public class Estante {
+    static Map&lt;String, String&gt; libros = new HashMap&lt;&gt;(Map.of("1", "Rayuela", "2", "Ficciones"));
+
+    public static void main(String[] args) {
+        System.out.println("Libros: " + libros.values());
+    }
+}</code></pre></div><ol class="notas"><li class="nota" data-lineas="1-2"><div class="nota-cabeza"><span class="nota-lineas">L1–2</span><code class="nota-codigo">Map y HashMap</code></div><p><code>Map</code> guarda pares llave → valor; <code>HashMap</code> se puede modificar.</p></li><li class="nota" data-lineas="5"><div class="nota-cabeza"><span class="nota-lineas">L5</span><code class="nota-codigo">new HashMap&lt;&gt;(Map.of(...))</code></div><p>Guarda los libros por <code>id</code>. <code>Map.of</code> no se puede cambiar; por eso se copia en un <code>HashMap</code>.</p></li><li class="nota" data-lineas="8"><div class="nota-cabeza"><span class="nota-lineas">L8</span><code class="nota-codigo">libros.values()</code></div><p>Devuelve solo los títulos para imprimirlos.</p></li></ol></div></div>
+              <div class="active-build"><div class="build-step"><span class="build-step-index">▶</span><div class="build-step-copy"><h3 class="build-step-title">Pruébalo</h3><div class="consola"><div class="consola-head">Salida</div><ol><li class="in">java ejemplos/borrar/Estante.java</li><li class="out">Libros: [Rayuela, Ficciones]</li></ol></div></div></div></div>
+              <div class="lectura"><div class="lectura-head"><span class="lectura-num">2</span><h3 class="lectura-titulo">La regla del DELETE</h3><p class="lectura-proposito"><b>Necesidad:</b> borrar y decir si de verdad borró. <b>Dónde va:</b> reemplaza el <code>main</code> del paso 1.</p></div><div class="lectura-cuerpo"><div class="code-block" data-role="fragment"><div class="code-head"><div><span class="code-context">Líneas 7–16</span></div></div><pre class="line-numbers" data-start="7"><code class="language-java">    static String delete(String id) {
+        if (libros.remove(id) != null) {
+            return "204 (sin cuerpo)";
+        }
+        return "404 {\"mensaje\":\"Ese libro no existe.\"}";
+    }
+
+    public static void main(String[] args) {
+        System.out.println("DELETE /libros/2 -&gt; " + delete("2") + " | quedan: " + libros.values());
+        System.out.println("DELETE /libros/2 -&gt; " + delete("2") + " | quedan: " + libros.values());</code></pre></div><ol class="notas"><li class="nota" data-lineas="7"><div class="nota-cabeza"><span class="nota-lineas">L7</span><code class="nota-codigo">delete(String id)</code></div><p>Hace el papel de <code>DELETE /libros/{id}</code>: recibe el valor de la ruta y devuelve código y cuerpo.</p></li><li class="nota" data-lineas="8"><div class="nota-cabeza"><span class="nota-lineas">L8</span><code class="nota-codigo">remove(id) != null</code></div><p><code>remove</code> quita la llave y devuelve el valor anterior, o <code>null</code>. Borra y averigua en una sola línea.</p></li><li class="nota" data-lineas="9-11"><div class="nota-cabeza"><span class="nota-lineas">L9–11</span><code class="nota-codigo">204 o 404</code></div><p>Si borró, <code>204</code> sin cuerpo; si no había nada, <code>404</code> con un mensaje para la pantalla.</p></li><li class="nota" data-lineas="14-16"><div class="nota-cabeza"><span class="nota-lineas">L14–16</span><code class="nota-codigo">dos llamadas</code></div><p>Pide el mismo <code>DELETE</code> dos veces e imprime la respuesta y el estado del estante.</p></li></ol></div></div>
+              <div class="active-build"><div class="build-step"><span class="build-step-index">▶</span><div class="build-step-copy"><h3 class="build-step-title">Pruébalo</h3><div class="consola"><div class="consola-head">Salida</div><ol><li class="out">DELETE /libros/2 -&gt; 204 (sin cuerpo) | quedan: [Rayuela]</li><li class="out">DELETE /libros/2 -&gt; 404 {"mensaje":"Ese libro no existe."} | quedan: [Rayuela]</li></ol></div></div></div></div>
+              <details class="code-reveal" data-archivo="Estante.java"><summary><span><span class="code-reveal-title">Estante.java · archivo completo</span><span class="code-reveal-note">18 líneas</span></span></summary><div class="code-reveal-body"><div class="code-block"><div class="code-head"><div><span class="code-context">Crear</span><span class="code-file">Estante.java</span></div><button class="copy-btn" type="button">Copiar archivo</button></div><pre class="line-numbers"><code class="language-java">import java.util.HashMap;
+import java.util.Map;
+
+public class Estante {
+    static Map&lt;String, String&gt; libros = new HashMap&lt;&gt;(Map.of("1", "Rayuela", "2", "Ficciones"));
+
+    static String delete(String id) {
+        if (libros.remove(id) != null) {
+            return "204 (sin cuerpo)";
+        }
+        return "404 {\"mensaje\":\"Ese libro no existe.\"}";
+    }
+
+    public static void main(String[] args) {
+        System.out.println("DELETE /libros/2 -&gt; " + delete("2") + " | quedan: " + libros.values());
+        System.out.println("DELETE /libros/2 -&gt; " + delete("2") + " | quedan: " + libros.values());
+    }
+}</code></pre></div></div></details>
+            </article>
+            <h3>7.4 · Cómo funciona por dentro</h3><div class="code-block"><div class="code-head"><div><span class="code-context">Traza</span></div></div><pre><code class="language-plaintext">estado inicial:             {1=Rayuela, 2=Ficciones}
+DELETE /libros/2 (1.ª vez) → remove("2") devuelve "Ficciones" → 204
+estado:                     {1=Rayuela}
+DELETE /libros/2 (2.ª vez) → remove("2") devuelve null → 404 + mensaje
+estado:                     {1=Rayuela}</code></pre></div><p>La respuesta depende del <strong>estado del servidor</strong>. Repetir el <code>DELETE</code> no hace daño: el estado final es el mismo después de una o de diez peticiones. Esa propiedad se llama <strong>idempotencia</strong>.</p>
+            <h3>7.5 · Cómo reconocerlo</h3><p>Pregúntate: <strong>¿después de esta petición, el servidor guarda algo distinto?</strong> Si sí, su contrato tiene que decir con un código qué pasó y, cuando no se pudo, por qué, en un cuerpo que una persona entienda.</p>
+            <h3>7.6 · La misma idea en otros negocios</h3><div class="table-wrap"><table class="data-table"><caption>Eliminar y responder</caption><thead><tr><th>Negocio</th><th>Petición</th><th>Si cambió</th><th>Si no se pudo</th></tr></thead><tbody><tr><td>Plataforma de música</td><td><code>DELETE /api/listas/9/canciones/44</code></td><td><code>204</code></td><td><code>404</code> · “Esa canción no está en tu lista.”</td></tr><tr><td>Hotel</td><td><code>DELETE /api/reservas/H-310</code></td><td><code>204</code></td><td><code>404</code> · “No encontramos esa reserva.”</td></tr><tr><td>App de tareas</td><td><code>DELETE /api/tareas/5</code></td><td><code>204</code></td><td><code>404</code> · “Esa tarea no existe.”</td></tr></tbody></table></div>
+          </div>
+        </section>
+
+        <section class="section view" id="delete-aplicacion" data-accent="1" data-layout="canvas" data-escena="construccion" hidden>
+          <div class="sec-head"><span class="sec-n">Aplicación · Cambiar datos</span><h2 class="sec-t">Cancelar con 204 o explicar con 404</h2><p class="sec-s">Julián necesita cancelar; Doña Marleny necesita saber qué pasó cuando no se pudo.</p></div>
+          <div class="body">
+            <div class="mision"><div class="mision-head"><span class="mision-marca">M</span><span class="mision-titulo">Misión del bloque</span></div><div class="mision-grid"><div class="mision-item"><span class="component-label">Para la situación</span><p>Un cliente cancela su pedido y el sistema explica cuando no se pudo.</p></div><div class="mision-item"><span class="component-label">Lo que hacemos</span><p>Agregamos el <code>DELETE</code>, la regla, un error propio y un manejador.</p></div><div class="mision-item" data-resultado><span class="component-label">Cómo sabemos que quedó</span><p>Cancelar el pedido 2 da <code>204</code>; repetir da <code>404</code> con el mensaje exacto.</p></div></div></div>
+            <h3>8.1 · La puerta para cancelar</h3>
+            <article class="archivo"><div class="archivo-ficha"><span class="archivo-accion">Editar</span><span class="archivo-nombre">PedidoController.java</span><span class="archivo-ruta">src/main/java/co/cosechaviva/api/pedido/</span></div><p class="archivo-intro">El controlador escribe la puerta del contrato: método y ruta, código exitoso y llamada al servicio.</p>
+              <div class="lectura"><div class="lectura-head"><span class="lectura-num">1</span><h3 class="lectura-titulo">La puerta y sus anotaciones</h3><p class="lectura-proposito"><b>Necesidad:</b> <code>DELETE /api/pedidos/{id}</code> → <code>204</code>. <b>Dónde va:</b> después de <code>crear</code>.</p></div><div class="lectura-cuerpo"><div class="code-block" data-role="fragment"><div class="code-head"><div><span class="code-context">Líneas 32–37</span></div></div><pre class="line-numbers" data-start="32"><code class="language-java">
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void cancelar(@PathVariable long id) {
+        servicio.cancelar(id);
+    }</code></pre></div><ol class="notas"><li class="nota" data-lineas="33"><div class="nota-cabeza"><span class="nota-lineas">L33</span><code class="nota-codigo">@DeleteMapping</code></div><p>Método <code>DELETE</code> en <code>/api/pedidos/{id}</code>.</p></li><li class="nota" data-lineas="34"><div class="nota-cabeza"><span class="nota-lineas">L34</span><code class="nota-codigo">NO_CONTENT</code></div><p>El código exitoso es <code>204</code>.</p></li><li class="nota" data-lineas="35-36"><div class="nota-cabeza"><span class="nota-lineas">L35–36</span><code class="nota-codigo">void · @PathVariable · servicio</code></div><p>No hay cuerpo; el valor de la ruta llega como <code>long</code> y la decisión pasa al servicio.</p></li></ol></div></div>
+              <div class="callout" data-tone="warning"><span class="callout-icon">!</span><div><h3>La compilación guía el orden</h3><p>Primero faltan <code>DeleteMapping</code>, <code>PathVariable</code> y <code>cancelar(long)</code>. Después de importar las anotaciones, queda solo el método del servicio.</p></div></div>
+              <details class="code-reveal" data-archivo="PedidoController.java"><summary><span><span class="code-reveal-title">PedidoController.java · como queda</span><span class="code-reveal-note">40 líneas</span></span></summary><div class="code-reveal-body"><div class="code-block"><div class="code-head"><div><span class="code-context">Editar</span><span class="code-file">PedidoController.java</span></div><button class="copy-btn" type="button">Copiar archivo</button></div><pre class="line-numbers"><code class="language-java">package co.cosechaviva.api.pedido;
+
+import java.util.List;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@RequestMapping("/api/pedidos")
+public class PedidoController {
+    private final PedidoService servicio;
+
+    public PedidoController(PedidoService servicio) {
+        this.servicio = servicio;
+    }
+
+    @GetMapping
+    public List&lt;Pedido&gt; listar() {
+        return servicio.listar();
+    }
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public Pedido crear(@RequestBody NuevoPedido nuevo) {
+        return servicio.crear(nuevo);
+    }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void cancelar(@PathVariable long id) {
+        servicio.cancelar(id);
+    }
+}</code></pre></div></div></details>
+            </article>
+            <h3>8.2 · Quitar y avisar</h3>
+            <article class="archivo"><div class="archivo-ficha"><span class="archivo-accion">Editar</span><span class="archivo-nombre">PedidoService.java</span><span class="archivo-ruta">src/main/java/co/cosechaviva/api/pedido/</span></div><p class="archivo-intro">El servicio guarda la lista. <code>removeIf</code> borra y devuelve si encontró algo; cuando no, lanza un error del negocio.</p>
+              <div class="lectura"><div class="lectura-head"><span class="lectura-num">1</span><h3 class="lectura-titulo">Quitar el pedido de la lista</h3><p class="lectura-proposito"><b>Dónde va:</b> después de <code>crear</code>.</p></div><div class="lectura-cuerpo"><div class="code-block" data-role="fragment"><div class="code-head"><div><span class="code-context">Líneas 31–37</span></div></div><pre class="line-numbers" data-start="31"><code class="language-java">
+    public void cancelar(long id) {
+        boolean quitado = pedidos.removeIf(pedido -&gt; pedido.id() == id);
+        if (!quitado) {
+            throw new RecursoNoEncontradoException("Ese pedido no existe.");
+        }
+    }</code></pre></div><ol class="notas"><li class="nota" data-lineas="32-33"><div class="nota-cabeza"><span class="nota-lineas">L32–33</span><code class="nota-codigo">cancelar · removeIf</code></div><p>La firma coincide con el controlador. <code>removeIf</code> quita el pedido y devuelve <code>true</code> si encontró al menos uno.</p></li><li class="nota" data-lineas="34-35"><div class="nota-cabeza"><span class="nota-lineas">L34–35</span><code class="nota-codigo">if · throw</code></div><p>Si no quitó, detiene el método y lleva el mensaje hacia arriba. El servicio no sabe de HTTP.</p></li></ol></div></div>
+              <div class="active-build"><div class="build-step"><span class="build-step-index">▶</span><div class="build-step-copy"><h3 class="build-step-title">Pruébalo por etapas</h3><p>Si se ignora el resultado de <code>removeIf</code>, hasta el pedido 99 responde <code>204</code>. Con la excepción sin manejador, la segunda cancelación responde <code>500</code>. El contrato todavía no está completo.</p></div></div></div>
+            </article>
+            <h3>8.3 · Un error con nombre propio</h3>
+            <article class="archivo"><div class="archivo-ficha"><span class="archivo-accion">Crear</span><span class="archivo-nombre">RecursoNoEncontradoException.java</span><span class="archivo-ruta">src/main/java/co/cosechaviva/api/error/</span></div><p class="archivo-intro">Nombra el error del negocio y conserva el mensaje; al heredar de <code>RuntimeException</code> puede subir por las capas sin ensuciar las firmas.</p>
+              <div class="lectura"><div class="lectura-head"><span class="lectura-num">1</span><h3 class="lectura-titulo">Una excepción reutilizable</h3><p class="lectura-proposito">La usarán pedidos hoy y otros recursos después.</p></div><div class="lectura-cuerpo"><div class="code-block" data-role="fragment"><div class="code-head"><div><span class="code-context">Líneas 1–8</span></div></div><pre class="line-numbers" data-start="1"><code class="language-java">package co.cosechaviva.api.error;
+
+public class RecursoNoEncontradoException extends RuntimeException {
+
+    public RecursoNoEncontradoException(String mensaje) {
+        super(mensaje);
+    }
+}</code></pre></div><ol class="notas"><li class="nota" data-lineas="1"><div class="nota-cabeza"><span class="nota-lineas">L1</span><code class="nota-codigo">package error</code></div><p>Queda dentro de <code>co.cosechaviva.api</code>.</p></li><li class="nota" data-lineas="3"><div class="nota-cabeza"><span class="nota-lineas">L3</span><code class="nota-codigo">extends RuntimeException</code></div><p>Es una excepción no comprobada; no obliga a declarar <code>throws</code>.</p></li><li class="nota" data-lineas="5-6"><div class="nota-cabeza"><span class="nota-lineas">L5–6</span><code class="nota-codigo">super(mensaje)</code></div><p>Guarda el texto para que <code>getMessage()</code> lo entregue al manejador.</p></li></ol></div></div>
+              <details class="code-reveal" data-archivo="RecursoNoEncontradoException.java"><summary><span><span class="code-reveal-title">RecursoNoEncontradoException.java · archivo completo</span><span class="code-reveal-note">8 líneas</span></span></summary><div class="code-reveal-body"><div class="code-block"><div class="code-head"><div><span class="code-context">Crear</span><span class="code-file">RecursoNoEncontradoException.java</span></div><button class="copy-btn" type="button">Copiar archivo</button></div><pre class="line-numbers"><code class="language-java">package co.cosechaviva.api.error;
+
+public class RecursoNoEncontradoException extends RuntimeException {
+
+    public RecursoNoEncontradoException(String mensaje) {
+        super(mensaje);
+    }
+}</code></pre></div></div></details>
+            </article>
+            <h3>8.4 · Convertir la excepción en respuesta</h3>
+            <article class="archivo"><div class="archivo-ficha"><span class="archivo-accion">Crear</span><span class="archivo-nombre">ManejadorErrores.java</span><span class="archivo-ruta">src/main/java/co/cosechaviva/api/error/</span></div><p class="archivo-intro">Atrapa la excepción de cualquier controlador y la traduce al contrato: <code>404</code> con <code>{ "mensaje": … }</code>.</p>
+              <div class="lectura"><div class="lectura-head"><span class="lectura-num">1</span><h3 class="lectura-titulo">Un lugar para todos los errores</h3><p class="lectura-proposito"><code>@RestControllerAdvice</code> aplica el manejador a todos los controladores.</p></div><div class="lectura-cuerpo"><div class="code-block" data-role="fragment"><div class="code-head"><div><span class="code-context">Líneas 1–16</span></div></div><pre class="line-numbers" data-start="1"><code class="language-java">package co.cosechaviva.api.error;
+
+import java.util.Map;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
+
+@RestControllerAdvice
+public class ManejadorErrores {
+
+    @ExceptionHandler(RecursoNoEncontradoException.class)
+    public ResponseEntity&lt;Map&lt;String, String&gt;&gt; noEncontrado(RecursoNoEncontradoException error) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("mensaje", error.getMessage()));
+    }
+}</code></pre></div><ol class="notas"><li class="nota" data-lineas="3-7"><div class="nota-cabeza"><span class="nota-lineas">L3–7</span><code class="nota-codigo">imports</code></div><p>Traen el mapa del cuerpo, el código, el sobre y las dos anotaciones.</p></li><li class="nota" data-lineas="9"><div class="nota-cabeza"><span class="nota-lineas">L9</span><code class="nota-codigo">@RestControllerAdvice</code></div><p>Spring consulta esta clase cuando cualquier controlador lanza una excepción.</p></li><li class="nota" data-lineas="12-14"><div class="nota-cabeza"><span class="nota-lineas">L12–14</span><code class="nota-codigo">@ExceptionHandler · ResponseEntity</code></div><p>Atrapa ese tipo de error y arma <code>404</code> con un mapa que Jackson convierte en JSON.</p></li></ol></div></div>
+              <div class="active-build"><div class="build-step"><span class="build-step-index">▶</span><div class="build-step-copy"><h3 class="build-step-title">Pruébalo</h3><div class="consola"><div class="consola-head">Dos cancelaciones</div><ol><li class="in">curl -i -X DELETE http://localhost:8080/api/pedidos/2</li><li class="out">HTTP/1.1 204</li><li class="in">curl -i -X DELETE http://localhost:8080/api/pedidos/2</li><li class="out">HTTP/1.1 404 · {"mensaje":"Ese pedido no existe."}</li></ol></div></div></div></div>
+              <div class="callout" data-tone="warning"><span class="callout-icon">!</span><div><h3>Quítala y mira</h3><p>Borra <code>@RestControllerAdvice</code> y repite. Vuelve el <code>500</code>: sin esa anotación Spring no sabe que la clase atiende errores de los controladores.</p></div></div>
+              <details class="code-reveal" data-archivo="ManejadorErrores.java"><summary><span><span class="code-reveal-title">ManejadorErrores.java · archivo completo</span><span class="code-reveal-note">16 líneas</span></span></summary><div class="code-reveal-body"><div class="code-block"><div class="code-head"><div><span class="code-context">Crear</span><span class="code-file">ManejadorErrores.java</span></div><button class="copy-btn" type="button">Copiar archivo</button></div><pre class="line-numbers"><code class="language-java">package co.cosechaviva.api.error;
+
+import java.util.Map;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
+
+@RestControllerAdvice
+public class ManejadorErrores {
+    @ExceptionHandler(RecursoNoEncontradoException.class)
+    public ResponseEntity&lt;Map&lt;String, String&gt;&gt; noEncontrado(RecursoNoEncontradoException error) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("mensaje", error.getMessage()));
+    }
+}</code></pre></div></div></details>
+            </article>
+          </div>
+        </section>
+
+        <section class="section view" id="delete-consecutivo" data-accent="1" data-layout="canvas" data-escena="construccion" hidden>
+          <div class="sec-head"><span class="sec-n">Aplicación · Cambiar datos</span><h2 class="sec-t">Un número de pedido nunca se reutiliza</h2></div>
+          <div class="body">
+            <div class="micro-task"><span class="component-label">Predice</span><p class="micro-task-q">Tienes los pedidos 1, 2 y 3. Cancelas el 2 y alguien crea uno nuevo. Mirando <code>long id = pedidos.size() + 1;</code>, ¿qué número recibe?</p><details class="micro-reveal"><summary>Comprobar</summary><p class="micro-answer">El 3. Después de cancelar quedan dos pedidos, así que <code>size() + 1</code> da 3, y ya existe un pedido 3. Ahora hay dos pedidos con el mismo número.</p></details></div>
+            <p><code>DELETE /api/pedidos/3</code> borraría los dos pedidos con <code>id</code> 3. La ruta debe señalar <strong>una sola</strong> cosa. Hace falta un contador que solo suba.</p>
+            <article class="archivo"><div class="archivo-ficha"><span class="archivo-accion">Editar</span><span class="archivo-nombre">PedidoService.java</span><span class="archivo-ruta">src/main/java/co/cosechaviva/api/pedido/</span></div><p class="archivo-intro"><code>AtomicLong</code> entrega y aumenta el número en una sola operación segura, aunque lleguen dos peticiones al tiempo.</p>
+              <div class="lectura"><div class="lectura-head"><span class="lectura-num">4</span><h3 class="lectura-titulo">Importar el contador seguro</h3><p class="lectura-proposito">Trae la herramienta que entregará números sin repetirlos.</p></div><div class="lectura-cuerpo"><div class="code-block" data-role="fragment"><div class="code-head"><div><span class="code-context">Línea 8</span></div></div><pre class="line-numbers" data-start="8"><code class="language-java">import java.util.concurrent.atomic.AtomicLong;</code></pre></div><ol class="notas"><li class="nota" data-lineas="8"><div class="nota-cabeza"><span class="nota-lineas">L8</span><code class="nota-codigo">AtomicLong</code></div><p>Trae la clase del paquete de herramientas para varios hilos.</p></li></ol></div></div>
+              <div class="lectura"><div class="lectura-head"><span class="lectura-num">5</span><h3 class="lectura-titulo">Crear el consecutivo</h3><p class="lectura-proposito">Crea un número que empieza en 1 y nunca baja.</p></div><div class="lectura-cuerpo"><div class="code-block" data-role="fragment"><div class="code-head"><div><span class="code-context">Línea 15</span></div></div><pre class="line-numbers" data-start="15"><code class="language-java">    private final AtomicLong consecutivo = new AtomicLong(1);</code></pre></div><ol class="notas"><li class="nota" data-lineas="15"><div class="nota-cabeza"><span class="nota-lineas">L15</span><code class="nota-codigo">new AtomicLong(1)</code></div><p>Empieza en 1 y sube de forma segura; un <code>long</code> normal con <code>id++</code> podría repetirse con peticiones simultáneas.</p></li></ol></div></div>
+              <div class="lectura"><div class="lectura-head"><span class="lectura-num">6</span><h3 class="lectura-titulo">Entregar y aumentar</h3><p class="lectura-proposito">Cambia <code>size() + 1</code> por el siguiente número disponible.</p></div><div class="lectura-cuerpo"><div class="code-block" data-role="fragment"><div class="code-head"><div><span class="code-context">Línea 26</span></div></div><pre class="line-numbers" data-start="26"><code class="language-java">        long id = consecutivo.getAndIncrement();</code></pre></div><ol class="notas"><li class="nota" data-lineas="26"><div class="nota-cabeza"><span class="nota-lineas">L26</span><code class="nota-codigo">getAndIncrement()</code></div><p>Entrega el valor actual y lo sube en una sola operación. Cancelar no hace bajar el contador.</p></li></ol></div></div>
+              <div class="active-build"><div class="build-step"><span class="build-step-index">▶</span><div class="build-step-copy"><h3 class="build-step-title">Pruébalo</h3><div class="consola"><div class="consola-head">Salida del POST después de cancelar el 2</div><ol><li class="out">HTTP/1.1 201</li><li class="out">{"id":4,"producto":"Uchuvas","cantidad":1,"total":6000,"direccion":"Cl 26 # 30-15"}</li></ol></div></div></div></div>
+              <details class="code-reveal" data-archivo="PedidoService.java"><summary><span><span class="code-reveal-title">PedidoService.java · versión final</span><span class="code-reveal-note">41 líneas</span></span></summary><div class="code-reveal-body"><div class="code-block"><div class="code-head"><div><span class="code-context">Editar</span><span class="code-file">PedidoService.java</span></div><button class="copy-btn" type="button">Copiar archivo</button></div><pre class="line-numbers"><code class="language-java">package co.cosechaviva.api.pedido;
+
+import co.cosechaviva.api.error.RecursoNoEncontradoException;
+import co.cosechaviva.api.producto.Producto;
+import co.cosechaviva.api.producto.ProductoRepositorio;
+import java.util.List;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.concurrent.atomic.AtomicLong;
+import org.springframework.stereotype.Service;
+
+@Service
+public class PedidoService {
+    private final ProductoRepositorio productos;
+    private final List&lt;Pedido&gt; pedidos = new CopyOnWriteArrayList&lt;&gt;();
+    private final AtomicLong consecutivo = new AtomicLong(1);
+
+    public PedidoService(ProductoRepositorio productos) {
+        this.productos = productos;
+    }
+
+    public List&lt;Pedido&gt; listar() {
+        return pedidos;
+    }
+
+    public Pedido crear(NuevoPedido nuevo) {
+        Producto producto = productos.buscar(nuevo.productoId()).orElseThrow();
+        long id = consecutivo.getAndIncrement();
+        Pedido pedido = new Pedido(id, producto.nombre(), nuevo.cantidad(),
+            producto.precio() * nuevo.cantidad(), nuevo.direccion());
+        pedidos.add(pedido);
+        return pedido;
+    }
+
+    public void cancelar(long id) {
+        boolean quitado = pedidos.removeIf(pedido -&gt; pedido.id() == id);
+        if (!quitado) {
+            throw new RecursoNoEncontradoException("Ese pedido no existe.");
+        }
+    }
+}</code></pre></div></div></details>
+            </article>
+            <div class="code-block"><div class="code-head"><div><span class="code-context">Traza completa</span></div></div><pre><code class="language-plaintext">DELETE /api/pedidos/2
+↓ PedidoController.cancelar(2)
+↓ PedidoService.cancelar(2) → quitado = true
+→ HTTP 204, sin cuerpo
+
+DELETE /api/pedidos/2 (otra vez)
+↓ PedidoService.cancelar(2) → quitado = false
+↓ throw RecursoNoEncontradoException("Ese pedido no existe.")
+↓ ManejadorErrores.noEncontrado(error)
+→ HTTP 404 · {"mensaje":"Ese pedido no existe."}</code></pre></div>
+          </div>
+        </section>
+
+        <section class="section view" id="delete-limites" data-accent="1" data-layout="canvas" data-escena="concepto" hidden>
+          <div class="sec-head"><span class="sec-n">Límites · Cambiar datos</span><h2 class="sec-t">Borrar no siempre significa cancelar</h2></div>
+          <div class="body">
+            <h3>10.1 · Cuándo no usarlo</h3><p>Si el negocio necesita historia, cancelar no es borrar: es <strong>cambiar el estado</strong> del pedido a “CANCELADO”. Un borrado lógico conserva el pedido y suele usar <code>PATCH /api/pedidos/{id}</code>. Cosecha Viva usa <code>DELETE</code> porque los datos viven en memoria y ese es el contrato del taller.</p>
+            <h3>10.2 · Con qué se confunde</h3><div class="table-wrap"><table class="data-table"><caption>Dos 404 con significados distintos</caption><thead><tr><th></th><th>Ruta que no existe</th><th>Recurso que no existe</th></tr></thead><tbody><tr><td>Ejemplo</td><td><code>DELETE /api/pedidos/2</code> antes de <code>@DeleteMapping</code></td><td>El mismo <code>DELETE</code> cuando ya se canceló</td></tr><tr><td>Quién responde</td><td>Spring</td><td><code>ManejadorErrores</code></td></tr><tr><td>Cuerpo</td><td>Error genérico con <code>path</code></td><td><code>{"mensaje":"Ese pedido no existe."}</code></td></tr><tr><td>Significa</td><td>El contrato no tiene esa puerta</td><td>La puerta existe, pero no hay recurso</td></tr></tbody></table></div>
+            <p><strong><code>204</code> y <code>200</code>.</strong> Los dos significan éxito. <code>200</code> promete un cuerpo; <code>204</code> dice explícitamente que no hay. Sin <code>@ResponseStatus(NO_CONTENT)</code>, un método <code>void</code> respondería <code>200</code> con cuerpo vacío.</p>
+            <h3>10.3 · Errores frecuentes</h3><div class="cards"><div class="card"><b>Siempre 204</b><p>Se ignora el booleano de <code>removeIf</code>. Hasta cancelar el pedido 99 parece funcionar.</p></div><div class="card"><b>500 en lugar de 404</b><p>Falta el manejador, <code>@RestControllerAdvice</code> o el tipo correcto en <code>@ExceptionHandler</code>.</p></div><div class="card"><b>Números repetidos</b><p><code>size() + 1</code> baja al cancelar. <code>AtomicLong</code> nunca retrocede.</p></div></div>
+            <h3>10.4 · En un sistema real</h3><p>Aparecen tres preocupaciones: <strong>quién</strong> puede cancelar, <strong>cuándo</strong> se permite cancelar y <strong>qué queda registrado</strong>. Login y autorización llegan en las Clases 2 y 3; una regla de tiempo viviría en el servicio y podría responder <code>409 Conflict</code>.</p>
+            <h3>10.5 · Conexión</h3><p>El backend cancela con <code>204</code>, avisa con <code>404</code> y no repite números. El servidor ya dice qué pasó. Falta que la <strong>pantalla</strong> lo escuche y no quite un pedido antes de saber si se canceló.</p>
+            <div class="socratica"><span class="component-label">Para pensar</span><p class="socratica-q">Una aerolínea deja quitar una maleta extra de una reserva. Escribe el contrato del endpoint y qué pasa si la persona lo pide dos veces.</p><details class="reveal"><summary>Ver respuesta</summary><div class="reveal-body"><p class="lead-answer"><code>DELETE /api/reservas/{codigo}/maletas/{id}</code>. Si se quitó, <code>204</code>. Si no está, <code>404</code> con <code>{"mensaje":"Esa maleta no está en tu reserva."}</code>. La segunda vez responde <code>404</code>; la reserva queda igual.</p></div></details></div>
+          </div>
+        </section>
+
+        <section class="section view" id="sync-concepto" data-accent="1" data-layout="canvas" data-escena="concepto" hidden>
+          <div class="sec-head"><span class="sec-n">Concepto · Sincronizar</span><h2 class="sec-t">Primero confirma el servidor</h2></div>
+          <div class="body">
+            <h3>11.1 · Para qué existe</h3><p>Una página que muestra datos del servidor tiene <strong>dos copias</strong> de la misma información: la guardada en el servidor y la pintada en la pantalla. Cuando alguien cambia algo, hay un momento en que pueden no coincidir.</p><p>Si la pantalla cambia primero y el servidor falla después, la persona ve algo que no es verdad. Para cancelar un pedido, una cita o un pago, la diferencia cuesta plata o confianza.</p>
+            <h3>11.2 · Qué es</h3><div class="definicion"><div class="def-tecnica"><span class="component-label">Definición técnica</span><p class="def-termino">Actualización pesimista</p><p>Enviar el cambio al servidor y actualizar el estado de la pantalla solo dentro de la respuesta exitosa (<code>next</code>); si la respuesta es un error (<code>error</code>), la pantalla no cambia y muestra el motivo.</p></div><div class="def-vida"><span class="component-label">En la vida real</span><p>Primero pregunto, después tacho. En el banco, el cajero no entrega el recibo de la consignación hasta que el sistema la confirma.</p></div></div>
+            <h3>11.3 · Míralo funcionar</h3><div class="micro-task"><span class="component-label">Predice</span><p class="micro-task-q">El programa pide borrar <code>Correr</code> y después <code>Cocinar</code>. El servidor solo conoce <code>Leer</code> y <code>Correr</code>. ¿Qué se imprime primero: “Pedí borrar Cocinar…” u “OK Correr…”?</p><details class="micro-reveal"><summary>Comprobar</summary><p class="micro-answer">Las dos líneas de “Pedí borrar…” salen primero. Las respuestas llegan después. Al final, <code>Correr</code> desaparece y <code>Cocinar</code> se queda, con el mensaje de error.</p></details></div>
+            <article class="archivo"><div class="archivo-ficha"><span class="archivo-accion">Crear · Ejemplo</span><span class="archivo-nombre">tareas.mjs</span><span class="archivo-ruta">ejemplos/sincronizar/</span></div><p class="archivo-intro">Una función imita al servidor con la forma <code>{ next, error }</code> de un <code>subscribe</code>; <code>quitar</code> cambia la pantalla solo dentro de <code>next</code>.</p>
+              <div class="lectura"><div class="lectura-head"><span class="lectura-num">1</span><h3 class="lectura-titulo">Dos copias y un servidor que tarda</h3><p class="lectura-proposito"><b>Necesidad:</b> representar las dos copias y una respuesta posterior. <b>Dónde va:</b> archivo nuevo.</p></div><div class="lectura-cuerpo"><div class="code-block" data-role="fragment"><div class="code-head"><div><span class="code-context">Líneas 1–9</span></div></div><pre class="line-numbers" data-start="1"><code class="language-javascript">const servidor = new Set(['Leer', 'Correr']);
+let pantalla = ['Leer', 'Correr', 'Cocinar'];
+
+function borrarEnServidor(tarea, respuesta) {
+  setTimeout(() =&gt; {
+    if (servidor.delete(tarea)) respuesta.next();
+    else respuesta.error('Esa tarea no existe.');
+  }, 300);
+}</code></pre></div><ol class="notas"><li class="nota" data-lineas="1"><div class="nota-cabeza"><span class="nota-lineas">L1</span><code class="nota-codigo">Set servidor</code></div><p>La copia del servidor. <code>Cocinar</code> no está: alguien ya la borró desde otro lado.</p></li><li class="nota" data-lineas="2"><div class="nota-cabeza"><span class="nota-lineas">L2</span><code class="nota-codigo">pantalla</code></div><p>La copia visible todavía trae <code>Cocinar</code>. Es <code>let</code> porque se reemplazará.</p></li><li class="nota" data-lineas="4-8"><div class="nota-cabeza"><span class="nota-lineas">L4–8</span><code class="nota-codigo">borrarEnServidor · setTimeout</code></div><p>Imita un <code>DELETE</code>. La respuesta llega después; llama <code>next</code> si borró y <code>error</code> si no existía.</p></li></ol></div></div>
+              <div class="active-build"><div class="build-step"><span class="build-step-index">▶</span><div class="build-step-copy"><h3 class="build-step-title">Pruébalo</h3><p><code>node ejemplos/sincronizar/tareas.mjs</code> no imprime nada todavía: nadie pidió borrar.</p></div></div></div>
+              <div class="lectura"><div class="lectura-head"><span class="lectura-num">2</span><h3 class="lectura-titulo">Primero el servidor, después la pantalla</h3><p class="lectura-proposito">La lista solo cambia dentro de <code>next</code>; <code>error</code> conserva la pantalla.</p></div><div class="lectura-cuerpo"><div class="code-block" data-role="fragment"><div class="code-head"><div><span class="code-context">Líneas 11–23</span></div></div><pre class="line-numbers" data-start="11"><code class="language-javascript">function quitar(tarea) {
+  borrarEnServidor(tarea, {
+    next: () =&gt; {
+      pantalla = pantalla.filter((t) =&gt; t !== tarea);
+      console.log(`OK ${tarea} -&gt; pantalla: ${pantalla.join(', ')}`);
+    },
+    error: (mensaje) =&gt; console.log(`Error ${tarea}: ${mensaje} -&gt; pantalla: ${pantalla.join(', ')}`),
+  });
+  console.log(`Pedí borrar ${tarea}; pantalla todavía: ${pantalla.join(', ')}`);
+}
+
+quitar('Correr');
+quitar('Cocinar');</code></pre></div><ol class="notas"><li class="nota" data-lineas="12"><div class="nota-cabeza"><span class="nota-lineas">L12</span><code class="nota-codigo">borrarEnServidor</code></div><p>Primero se pide al servidor; el objeto dice qué hacer con cada respuesta.</p></li><li class="nota" data-lineas="13-15"><div class="nota-cabeza"><span class="nota-lineas">L13–15</span><code class="nota-codigo">next · filter</code></div><p>Solo aquí cambia la pantalla. Si el servidor nunca confirma, esta línea nunca corre.</p></li><li class="nota" data-lineas="17"><div class="nota-cabeza"><span class="nota-lineas">L17</span><code class="nota-codigo">error</code></div><p>La pantalla no se toca; se informa el mensaje del servidor.</p></li><li class="nota" data-lineas="19-23"><div class="nota-cabeza"><span class="nota-lineas">L19–23</span><code class="nota-codigo">orden real</code></div><p>El mensaje posterior a la petición corre de inmediato; las respuestas llegan después.</p></li></ol></div></div>
+              <div class="active-build"><div class="build-step"><span class="build-step-index">▶</span><div class="build-step-copy"><h3 class="build-step-title">Pruébalo</h3><div class="consola"><div class="consola-head">Salida</div><ol><li class="out">Pedí borrar Correr; pantalla todavía: Leer, Correr, Cocinar</li><li class="out">Pedí borrar Cocinar; pantalla todavía: Leer, Correr, Cocinar</li><li class="out">OK Correr -&gt; pantalla: Leer, Cocinar</li><li class="out">Error Cocinar: Esa tarea no existe. -&gt; pantalla: Leer, Cocinar</li></ol></div></div></div></div>
+              <details class="code-reveal" data-archivo="tareas.mjs"><summary><span><span class="code-reveal-title">tareas.mjs · archivo completo</span><span class="code-reveal-note">23 líneas</span></span></summary><div class="code-reveal-body"><div class="code-block"><div class="code-head"><div><span class="code-context">Crear</span><span class="code-file">tareas.mjs</span></div><button class="copy-btn" type="button">Copiar archivo</button></div><pre class="line-numbers"><code class="language-javascript">const servidor = new Set(['Leer', 'Correr']);
+let pantalla = ['Leer', 'Correr', 'Cocinar'];
+
+function borrarEnServidor(tarea, respuesta) {
+  setTimeout(() =&gt; {
+    if (servidor.delete(tarea)) respuesta.next();
+    else respuesta.error('Esa tarea no existe.');
+  }, 300);
+}
+
+function quitar(tarea) {
+  borrarEnServidor(tarea, {
+    next: () =&gt; {
+      pantalla = pantalla.filter((t) =&gt; t !== tarea);
+      console.log(`OK ${tarea} -&gt; pantalla: ${pantalla.join(', ')}`);
+    },
+    error: (mensaje) =&gt; console.log(`Error ${tarea}: ${mensaje} -&gt; pantalla: ${pantalla.join(', ')}`),
+  });
+  console.log(`Pedí borrar ${tarea}; pantalla todavía: ${pantalla.join(', ')}`);
+}
+
+quitar('Correr');
+quitar('Cocinar');</code></pre></div></div></details>
+            </article>
+            <h3>11.4 · El orden visible</h3><figure class="figura"><div class="figura-stage"><img src="img/confirmar-antes-de-actualizar-pantalla.png" alt="Una cancelación viaja de la pantalla al servidor; la ruta confirmada quita un elemento y la ruta rechazada conserva la lista."></div><figcaption>La pantalla cambia solo por la ruta de confirmación; si el servidor rechaza, el elemento permanece.<span class="figura-credito">Ilustración original creada para esta clase.</span></figcaption></figure>
+            <div class="code-block"><div class="code-head"><div><span class="code-context">Línea de tiempo</span></div></div><pre><code class="language-plaintext">inicio      quitar('Correr')  → programa respuesta
+            imprime “Pedí borrar Correr…”
+inicio      quitar('Cocinar') → programa respuesta
+            imprime “Pedí borrar Cocinar…”
+después     servidor borra Correr → next() → pantalla = [Leer, Cocinar]
+después     servidor no encuentra Cocinar → error() → pantalla no cambia</code></pre></div>
+            <h3>11.5 · Cómo reconocerlo</h3><p>Pregúntate: <strong>¿qué ve la persona si el servidor dice que no?</strong> Busca la línea que cambia el estado de la pantalla: tiene que estar dentro de <code>next</code> o después del <code>await</code>, nunca antes.</p>
+            <h3>11.6 · La misma idea en otros negocios</h3><div class="table-wrap"><table class="data-table"><caption>Esperar la confirmación</caption><thead><tr><th>Negocio</th><th>Acción</th><th>La pantalla cambia cuando…</th><th>Si el servidor dice que no</th></tr></thead><tbody><tr><td>Banca</td><td>Transferir dinero</td><td>el banco confirma</td><td>El saldo no baja y aparece “Fondos insuficientes”</td></tr><tr><td>Domicilios</td><td>Cancelar una orden</td><td>el restaurante acepta</td><td>La orden sigue y explica que ya salió</td></tr><tr><td>Cursos</td><td>Inscribirse</td><td>el servidor reserva el cupo</td><td>Aparece “No quedan cupos”</td></tr></tbody></table></div>
+          </div>
+        </section>
+
+        <section class="section view" id="sync-aplicacion" data-accent="1" data-layout="canvas" data-escena="construccion" hidden>
+          <div class="sec-head"><span class="sec-n">Aplicación · Sincronizar</span><h2 class="sec-t">Angular quita solo lo que el servidor confirmó</h2><p class="sec-s">El backend ya responde 204 o 404. Angular pide el DELETE y coloca cada cambio en el camino correcto.</p></div>
+          <div class="body">
+            <div class="sin-ia"><span class="sin-ia-icono" aria-hidden="true"></span><div><h3>Sin IA aquí</h3><p>Decidir <strong>en qué línea</strong> cambia la pantalla es justo lo que esta clase enseña. Razónalo con la regla de <code>tareas.mjs</code>.</p></div></div>
+            <h3>12.1 · Pedir el DELETE</h3>
+            <article class="archivo"><div class="archivo-ficha"><span class="archivo-accion">Editar</span><span class="archivo-nombre">pedidos-api.ts</span><span class="archivo-ruta">src/app/services/</span></div><p class="archivo-intro">El servicio ya sabe listar. Ahora agrega la otra mitad del contrato: cancelar sin prometer un cuerpo.</p>
+              <div class="lectura"><div class="lectura-head"><span class="lectura-num">2</span><h3 class="lectura-titulo">Pedirle al servidor que cancele</h3><p class="lectura-proposito"><b>Dónde va:</b> después de <code>listar</code>.</p></div><div class="lectura-cuerpo"><div class="code-block" data-role="fragment"><div class="code-head"><div><span class="code-context">Líneas 14–17</span></div></div><pre class="line-numbers" data-start="14"><code class="language-typescript">
+  cancelar(id: number): Observable&lt;void&gt; {
+    return this.http.delete&lt;void&gt;(`${this.url}/${id}`);
+  }</code></pre></div><ol class="notas"><li class="nota" data-lineas="15"><div class="nota-cabeza"><span class="nota-lineas">L15</span><code class="nota-codigo">Observable&lt;void&gt;</code></div><p>Promete un Observable sin valor, porque <code>204</code> no trae cuerpo.</p></li><li class="nota" data-lineas="16"><div class="nota-cabeza"><span class="nota-lineas">L16</span><code class="nota-codigo">http.delete</code></div><p>Arma <code>/api/pedidos/2</code> y hace <code>DELETE</code>. No sale hasta que alguien se suscribe.</p></li></ol></div></div>
+              <details class="code-reveal" data-archivo="pedidos-api.ts"><summary><span><span class="code-reveal-title">pedidos-api.ts · versión final</span><span class="code-reveal-note">18 líneas</span></span></summary><div class="code-reveal-body"><div class="code-block"><div class="code-head"><div><span class="code-context">Editar</span><span class="code-file">pedidos-api.ts</span></div><button class="copy-btn" type="button">Copiar archivo</button></div><pre class="line-numbers"><code class="language-typescript">import { HttpClient } from '@angular/common/http';
+import { Service, inject } from '@angular/core';
+import { Observable } from 'rxjs';
+import { Pedido } from '../models/pedido';
+
+@Service()
+export class PedidosApi {
+  private readonly http = inject(HttpClient);
+  private readonly url = '/api/pedidos';
+
+  listar(): Observable&lt;Pedido[]&gt; {
+    return this.http.get&lt;Pedido[]&gt;(this.url);
+  }
+
+  cancelar(id: number): Observable&lt;void&gt; {
+    return this.http.delete&lt;void&gt;(`${this.url}/${id}`);
+  }
+}</code></pre></div></div></details>
+            </article>
+            <h3>12.2 · Quitar dentro de next</h3>
+            <article class="archivo"><div class="archivo-ficha"><span class="archivo-accion">Editar</span><span class="archivo-nombre">mis-pedidos.ts</span><span class="archivo-ruta">src/app/pages/mis-pedidos/</span></div><p class="archivo-intro">El botón llama <code>cancelar(pedido)</code>. La signal cambia dentro de <code>next</code>; <code>error</code> muestra el mensaje y no toca la lista.</p>
+              <div class="lectura"><div class="lectura-head"><span class="lectura-num">1</span><h3 class="lectura-titulo">Cancelar y quitar solo si confirma</h3><p class="lectura-proposito"><b>Dónde va:</b> después del constructor.</p></div><div class="lectura-cuerpo"><div class="code-block" data-role="fragment"><div class="code-head"><div><span class="code-context">Líneas 28–34</span></div></div><pre class="line-numbers" data-start="28"><code class="language-typescript">
+  cancelar(pedido: Pedido): void {
+    this.error.set('');
+    this.api.cancelar(pedido.id).subscribe({
+      next: () =&gt; this.pedidos.update((lista) =&gt; lista.filter((p) =&gt; p.id !== pedido.id)),
+    });
+  }</code></pre></div><ol class="notas"><li class="nota" data-lineas="29"><div class="nota-cabeza"><span class="nota-lineas">L29</span><code class="nota-codigo">cancelar(pedido)</code></div><p>Recibe el pedido de la fila. Su efecto es cambiar signals.</p></li><li class="nota" data-lineas="30"><div class="nota-cabeza"><span class="nota-lineas">L30</span><code class="nota-codigo">error.set('')</code></div><p>Borra un mensaje viejo antes de un intento nuevo.</p></li><li class="nota" data-lineas="31-32"><div class="nota-cabeza"><span class="nota-lineas">L31–32</span><code class="nota-codigo">subscribe · next · update</code></div><p>Al suscribirse sale el <code>DELETE</code>. Solo con <code>204</code> reemplaza la lista por otra sin ese pedido.</p></li></ol></div></div>
+              <div class="active-build"><div class="build-step"><span class="build-step-index">▶</span><div class="build-step-copy"><h3 class="build-step-title">Observa el error todavía no atendido</h3><p>Si el pedido ya no existe, la pestaña Red muestra <code>404</code>, la fila sigue visible y la consola registra <code>ERROR HttpErrorResponse</code>. El error llegó, pero nadie lo atendió.</p></div></div></div>
+            </article>
+            <h3>12.3 · Un botón por pedido</h3>
+            <article class="archivo"><div class="archivo-ficha"><span class="archivo-accion">Editar</span><span class="archivo-nombre">mis-pedidos.html</span><span class="archivo-ruta">src/app/pages/mis-pedidos/</span></div><p class="archivo-intro">Cada fila llama el método con su propio objeto <code>pedido</code>.</p>
+              <div class="lectura"><div class="lectura-head"><span class="lectura-num">1</span><h3 class="lectura-titulo">Un botón por fila</h3><p class="lectura-proposito"><b>Dónde va:</b> dentro del <code>&lt;li&gt;</code>, debajo de los datos.</p></div><div class="lectura-cuerpo"><div class="code-block" data-role="fragment"><div class="code-head"><div><span class="code-context">Línea 17</span></div></div><pre class="line-numbers" data-start="17"><code class="language-html">        &lt;button type="button" (click)="cancelar(pedido)"&gt;Cancelar&lt;/button&gt;</code></pre></div><ol class="notas"><li class="nota" data-lineas="17"><div class="nota-cabeza"><span class="nota-lineas">L17</span><code class="nota-codigo">(click)</code></div><p>Al hacer clic, llama el método con el pedido de esa fila. <code>type="button"</code> evita enviar un formulario.</p></li></ol></div></div>
+              <details class="code-reveal" data-archivo="mis-pedidos.html"><summary><span><span class="code-reveal-title">mis-pedidos.html · versión final</span><span class="code-reveal-note">21 líneas</span></span></summary><div class="code-reveal-body"><div class="code-block"><div class="code-head"><div><span class="code-context">Editar</span><span class="code-file">mis-pedidos.html</span></div><button class="copy-btn" type="button">Copiar archivo</button></div><pre class="line-numbers"><code class="language-html">&lt;h2&gt;Mis pedidos&lt;/h2&gt;
+
+@if (error()) {
+  &lt;p role="alert"&gt;{{ error() }}&lt;/p&gt;
+}
+
+@if (cargando()) {
+  &lt;p&gt;Cargando tus pedidos…&lt;/p&gt;
+} @else if (pedidos().length === 0 &amp;&amp; !error()) {
+  &lt;p&gt;No tienes pedidos activos.&lt;/p&gt;
+} @else {
+  &lt;ul&gt;
+    @for (pedido of pedidos(); track pedido.id) {
+      &lt;li&gt;
+        &lt;strong&gt;#{{ pedido.id }} · {{ pedido.producto }}&lt;/strong&gt;
+        × {{ pedido.cantidad }} · ${{ pedido.total }} · {{ pedido.direccion }}
+        &lt;button type="button" (click)="cancelar(pedido)"&gt;Cancelar&lt;/button&gt;
+      &lt;/li&gt;
+    }
+  &lt;/ul&gt;
+}</code></pre></div></div></details>
+            </article>
+            <h3>12.4 · Escuchar el no del servidor</h3>
+            <article class="archivo"><div class="archivo-ficha"><span class="archivo-accion">Editar · continúa</span><span class="archivo-nombre">mis-pedidos.ts</span><span class="archivo-ruta">src/app/pages/mis-pedidos/</span></div><p class="archivo-intro"><code>HttpErrorResponse</code> trae <code>status</code> y el cuerpo en <code>error</code>. El encadenamiento opcional permite usar el mensaje del servidor o uno genérico.</p>
+              <div class="lectura"><div class="lectura-head"><span class="lectura-num">2</span><h3 class="lectura-titulo">Importar el tipo de error</h3><p class="lectura-proposito">Trae el tipo con el que <code>HttpClient</code> entrega sus errores.</p></div><div class="lectura-cuerpo"><div class="code-block" data-role="fragment"><div class="code-head"><div><span class="code-context">Línea 1</span></div></div><pre class="line-numbers" data-start="1"><code class="language-typescript">import { HttpErrorResponse } from '@angular/common/http';</code></pre></div><ol class="notas"><li class="nota" data-lineas="1"><div class="nota-cabeza"><span class="nota-lineas">L1</span><code class="nota-codigo">HttpErrorResponse</code></div><p>Expone el estado HTTP y el cuerpo que llegaron desde el servidor.</p></li></ol></div></div>
+              <div class="lectura"><div class="lectura-head"><span class="lectura-num">3</span><h3 class="lectura-titulo">Mostrar el mensaje sin tocar la lista</h3><p class="lectura-proposito">Agrega el camino <code>error</code> de la suscripción.</p></div><div class="lectura-cuerpo"><div class="code-block" data-role="fragment"><div class="code-head"><div><span class="code-context">Línea 33</span></div></div><pre class="line-numbers" data-start="33"><code class="language-typescript">      error: (e: HttpErrorResponse) =&gt; this.error.set(e.error?.mensaje ?? 'No pudimos cancelar el pedido.'),</code></pre></div><ol class="notas"><li class="nota" data-lineas="33"><div class="nota-cabeza"><span class="nota-lineas">L33</span><code class="nota-codigo">e.error?.mensaje ??</code></div><p>Lee el mensaje del JSON; si no existe, usa uno genérico. No toca <code>pedidos</code>.</p></li></ol></div></div>
+              <div class="active-build"><div class="build-step"><span class="build-step-index">▶</span><div class="build-step-copy"><h3 class="build-step-title">Pruébalo</h3><p>Cancela un pedido desde la terminal y después desde la página. La Red muestra <code>404</code>; aparece “Ese pedido no existe.” y la fila permanece.</p></div></div></div>
+              <details class="code-reveal" data-archivo="mis-pedidos.ts"><summary><span><span class="code-reveal-title">mis-pedidos.ts · versión final</span><span class="code-reveal-note">37 líneas</span></span></summary><div class="code-reveal-body"><div class="code-block"><div class="code-head"><div><span class="code-context">Editar</span><span class="code-file">mis-pedidos.ts</span></div><button class="copy-btn" type="button">Copiar archivo</button></div><pre class="line-numbers"><code class="language-typescript">import { HttpErrorResponse } from '@angular/common/http';
+import { Component, inject, signal } from '@angular/core';
+import { Pedido } from '../../models/pedido';
+import { PedidosApi } from '../../services/pedidos-api';
+
+@Component({
+  selector: 'app-mis-pedidos',
+  templateUrl: './mis-pedidos.html',
+})
+export class MisPedidos {
+  private readonly api = inject(PedidosApi);
+  pedidos = signal&lt;Pedido[]&gt;([]);
+  cargando = signal(true);
+  error = signal('');
+
+  constructor() {
+    this.api.listar().subscribe({
+      next: (lista) =&gt; {
+        this.pedidos.set(lista);
+        this.cargando.set(false);
+      },
+      error: () =&gt; {
+        this.error.set('No pudimos cargar tus pedidos. Intenta más tarde.');
+        this.cargando.set(false);
+      },
+    });
+  }
+
+  cancelar(pedido: Pedido): void {
+    this.error.set('');
+    this.api.cancelar(pedido.id).subscribe({
+      next: () =&gt; this.pedidos.update((lista) =&gt; lista.filter((p) =&gt; p.id !== pedido.id)),
+      error: (e: HttpErrorResponse) =&gt; this.error.set(e.error?.mensaje ?? 'No pudimos cancelar el pedido.'),
+    });
+  }
+}</code></pre></div></div></details>
+            </article>
+            <div class="code-block"><div class="code-head"><div><span class="code-context">Traza</span></div></div><pre><code class="language-plaintext">clic en Cancelar #2 → DELETE /api/pedidos/2
+… espera … pantalla sigue [#1, #2, #3]
+servidor responde 204 → next() → pantalla [#1, #3]
+
+clic en Cancelar #3, ya cancelado desde terminal
+servidor responde 404 + mensaje → error(e)
+aparece “Ese pedido no existe.” → pantalla [#1, #3] sin cambios</code></pre></div>
+          </div>
+        </section>
+
+        <section class="section view" id="sync-limites" data-accent="1" data-layout="canvas" data-escena="concepto" hidden>
+          <div class="sec-head"><span class="sec-n">Límites · Sincronizar</span><h2 class="sec-t">Esperar no siempre es la mejor experiencia</h2></div>
+          <div class="body">
+            <h3>13.1 · Cuándo no usarlo</h3><p>Para acciones baratas, frecuentes y fáciles de deshacer —un “me gusta”, marcar como leído, reordenar una lista— la actualización <strong>optimista</strong> hace que la pantalla cambie primero y, si falla, devuelve el cambio. Para pedidos, pagos y citas se espera la confirmación.</p><p>La pregunta es: <strong>¿cuánto cuesta que la pantalla diga algo que no pasó?</strong></p>
+            <h3>13.2 · Con qué se confunde</h3><div class="code-block"><div class="code-head"><div><span class="code-context">Versión optimista</span></div></div><pre><code class="language-javascript">function quitarPrimero(tarea) {
+  pantalla = pantalla.filter((t) =&gt; t !== tarea);
+  borrarEnServidor(tarea, {
+    next: () =&gt; console.log(`OK ${tarea} -&gt; pantalla: ${pantalla.join(', ')}`),
+    error: (mensaje) =&gt; console.log(`Error ${tarea}: ${mensaje} -&gt; pantalla: ${pantalla.join(', ')}`),
+  });
+}</code></pre></div><p>Si el servidor rechaza <code>Cocinar</code>, la pantalla ya la quitó. Para ser correcta, la versión optimista tendría que devolverla en <code>error</code>.</p>
+            <div class="table-wrap"><table class="data-table"><caption>Pesimista y optimista</caption><thead><tr><th></th><th>Pesimista</th><th>Optimista</th></tr></thead><tbody><tr><td>Cuándo cambia</td><td>En <code>next</code>, después del <code>204</code></td><td>Antes de pedir</td></tr><tr><td>Si falla</td><td>No hay nada que deshacer</td><td>Hay que devolver el cambio</td></tr><tr><td>Se siente</td><td>Un poco más lenta</td><td>Instantánea</td></tr><tr><td>Úsala para</td><td>Pedidos, pagos, citas</td><td>Me gusta, marcar como leído</td></tr></tbody></table></div>
+            <h3>13.3 · Variantes y casos límite</h3><p>Otra decisión válida ante un <code>404</code> es volver a pedir la lista dentro de <code>error</code>: así la pantalla queda igual al servidor y el pedido que ya no existía desaparece con el mensaje arriba. Cuesta una petición más.</p>
+            <h3>13.4 · Errores frecuentes</h3><div class="cards"><div class="card"><b>Subscribe sin error</b><p>El <code>404</code> llega, la pantalla no explica y la consola registra <code>HttpErrorResponse</code>.</p></div><div class="card"><b>Olvidar subscribe</b><p>La petición nunca sale y no aparece ningún <code>DELETE</code> en Red.</p></div><div class="card"><b>Mutar la lista</b><p><code>splice</code> conserva la misma referencia. Usa <code>update</code> y <code>filter</code>.</p></div></div>
+            <h3>13.5 · Conexión</h3><p>Cosecha Viva ya cumple lo que pidieron Julián y Doña Marleny. Pero cualquiera ve todos los pedidos y puede cancelar los de otros. El servidor no sabe quién pide. Eso abre la Clase 2: login con JWT.</p>
+            <div class="socratica"><span class="component-label">Para pensar</span><p class="socratica-q">Una app de citas médicas muestra “Mis citas” con un botón Cancelar. ¿En qué línea del <code>subscribe</code> quitarías la cita y qué mostrarías si el servidor responde <code>409</code> con un mensaje?</p><details class="reveal"><summary>Ver respuesta</summary><div class="reveal-body"><p class="lead-answer">La cita se quita solo en <code>next</code>, cuando llega el <code>204</code>. En <code>error</code>, la lista no se toca y se muestra <code>e.error?.mensaje</code>: “Las citas se cancelan con 24 horas de anticipación.”</p></div></details></div>
+          </div>
+        </section>
+
+        <section class="section view" id="practica" data-accent="1" data-layout="canvas" data-escena="prueba" hidden>
+          <div class="sec-head"><span class="sec-n">Práctica</span><h2 class="sec-t">Huella Amiga · Fase 5</h2><p class="sec-s">El mismo trabajo de la clase, ahora en el negocio de la fundación.</p></div>
+          <div class="body">
+            <div class="table-wrap"><table class="data-table"><caption>Transferencia al taller</caption><thead><tr><th>Cosecha Viva</th><th>Huella Amiga</th></tr></thead><tbody><tr><td><code>ProductoController</code> con GET</td><td><code>MascotaController</code> con GET y <code>404</code> con mensaje</td></tr><tr><td><code>PedidoController</code> con GET, POST y DELETE</td><td><code>SolicitudController</code> con GET, POST y DELETE por <code>codigo</code></td></tr><tr><td>Excepción + manejador</td><td>Lo mismo, y además <code>400</code> por datos faltantes</td></tr><tr><td><code>AtomicLong</code></td><td>Consecutivo para códigos <code>HUE-…</code></td></tr><tr><td><code>PedidosApi.cancelar(id)</code></td><td><code>SolicitudesApi.retirar(codigo)</code></td></tr><tr><td>Mis pedidos · Cancelar</td><td>Mis solicitudes · Retirar solo con <code>204</code></td></tr></tbody></table></div>
+            <p>El enunciado completo está en <code>fases/FASE-5.md</code> y se revisa con <code>npm run calificar -- 5</code>. El backend parte de <code>backend/api-huella/</code>.</p>
+            <div class="momento-ia"><div class="momento-ia-head"><span class="momento-ia-titulo">Momento IA</span><span class="ia-nivel">Nivel 2 · Copiloto</span><span class="ia-herramienta">Copilot VS Code</span></div><div class="momento-ia-body"><div class="ia-grid"><div><span class="component-label">Primero razonas tú</span><p>Qué datos son obligatorios, qué código y mensaje exacto pide el enunciado, y que la validación vive en el servicio.</p></div><div class="ia-no-delega"><span class="component-label">No se delega</span><p>Los campos obligatorios y el texto exacto: las pruebas los comparan letra por letra.</p></div></div><div class="code-block" data-tipo="prompt"><div class="code-head"><div><span class="code-context">Prompt sugerido</span><span class="code-file">Copilot VS Code</span></div><button class="copy-btn" type="button">Copiar</button></div><pre><code class="language-plaintext">En mi backend Spring Boot tengo una RecursoNoEncontradoException y un @RestControllerAdvice que la convierte en 404 con {"mensaje": ...}. Quiero lo mismo para datos inválidos: una DatoInvalidoException que responda 400 con {"mensaje": "Faltan datos de la solicitud."}. Muéstrame solo las clases que cambian, sin usar @Valid.</code></pre></div><div><span class="component-label">Cómo validar la respuesta</span><ul class="checklist"><li>Compila y un <code>POST</code> sin <code>nombreCompleto</code> responde <code>400</code> con el mensaje exacto.</li><li>No agrega dependencias, <code>WebSecurityConfigurerAdapter</code> ni otro formato de error.</li></ul></div></div></div>
+          </div>
+        </section>
+
+        <section class="section view" id="cierre" data-accent="1" data-layout="canvas" data-escena="cierre" hidden>
+          <div class="sec-head"><span class="sec-n">Cierre</span><h2 class="sec-t">El backend ya es de Cosecha Viva</h2></div>
+          <div class="body">
+            <article class="chat"><div class="chat-head"><span class="chat-canal">WhatsApp · Cosecha Viva</span><span class="chat-contexto">martes 1 de diciembre de 2026</span></div><ol class="chat-mensajes"><li class="chat-msg" data-lado="equipo"><span class="chat-avatar">EQ</span><span class="chat-autor">Equipo <time>9:50 p. m.</time></span><p class="chat-texto">Julián, ya está: el backend es de ustedes. Los clientes ven sus pedidos en la página y los pueden cancelar.</p></li><li class="chat-msg" data-lado="equipo"><span class="chat-avatar">EQ</span><span class="chat-autor">Equipo <time>9:51 p. m.</time></span><p class="chat-texto">Si el pedido ya no existe, la página lo dice. Y un pedido solo desaparece cuando el sistema confirmó que se canceló.</p></li><li class="chat-msg"><span class="chat-avatar">J</span><span class="chat-autor">Julián <time>9:58 p. m.</time></span><p class="chat-texto">¡Excelente! Una cosa: entré desde el celular de mi mamá y vi los pedidos de todo el mundo, con direcciones 😬 ¿Eso es normal?</p></li><li class="chat-msg" data-lado="equipo"><span class="chat-avatar">EQ</span><span class="chat-autor">Equipo <time>10:01 p. m.</time></span><p class="chat-texto">No. Eso es lo de la próxima clase: que cada cliente entre con su cuenta.</p></li></ol></article>
+            <h3>15.1 · Las tres ideas que se quedan</h3><ol class="ideas"><li><span>Un <strong>contrato</strong> es método, ruta, código y cuerpo, también cuando algo falla. El cliente elige método y ruta; el servidor decide código y cuerpo.</span></li><li><span>Un endpoint que <strong>cambia datos</strong> responde <code>204</code> si se hizo y <code>404</code> con mensaje si no había nada que cambiar.</span></li><li><span>La pantalla cambia <strong>cuando el servidor confirma</strong>, dentro de <code>next</code>. En <code>error</code>, conserva la lista y muestra el mensaje.</span></li></ol>
+            <h3>15.2 · La decisión técnica del día</h3><div class="callout" data-tone="success"><span class="callout-icon">✓</span><div><h3>Un solo formato de error</h3><p>El servicio lanza <code>RecursoNoEncontradoException</code> y un solo manejador decide el <code>404</code> con <code>{"mensaje":…}</code>. Cualquier controlador nuevo obtiene el mismo formato, y Angular lo muestra con <code>e.error?.mensaje</code>.</p></div></div>
+            <h3>15.3 · ¿Ya puedo…?</h3><div class="autoevaluacion"><span class="component-label">Autoevaluación</span><ul><li><label><input type="checkbox"><span><strong>Explicar</strong> el contrato de un endpoint y decir qué responde <code>GET /api/productos/99</code>.</span></label></li><li><label><input type="checkbox"><span><strong>Construir</strong> un <code>DELETE</code> y comprobar <code>204</code> y después <code>404</code> con mensaje.</span></label></li><li><label><input type="checkbox"><span><strong>Construir</strong> una pantalla que espera al servidor y conserva la fila cuando recibe un error.</span></label></li><li><label><input type="checkbox"><span><strong>Reconocer</strong> los tres conceptos en el gimnasio, la aerolínea y la app de citas.</span></label></li></ul></div>
+            <h3>15.4 · Lo que sigue</h3><div class="cards"><div class="card"><b>Taller · Fase 5</b><p>En GitHub: <strong>Sync fork → Update branch</strong>. En tu computador: <code>git pull</code> y <code>npm install</code>. Sigue en el mismo fork y Pull Request; la nota sale como <strong>Nota M2</strong>.</p></div><div class="card"><b>Clase 2 · JWT</b><p>El servidor aprenderá quién pide: contraseñas cifradas, login con token JWT y “Hola, Laura” con Salir en Angular.</p></div></div>
+          </div>
+        </section>
+
+        <section class="section view" id="glosario" data-accent="1" data-layout="canvas" data-escena="consulta" hidden>
+          <div class="sec-head"><span class="sec-n">Consultar</span><h2 class="sec-t">Glosario de la clase</h2></div>
+          <div class="body"><dl class="glosario">
+            <div class="glos-item" data-termino="endpoint"><dt class="glos-termino">Endpoint</dt><dd class="glos-tecnica">Combinación de método HTTP y ruta que un servidor atiende.</dd><dd class="glos-vida">Una ventanilla del banco con su letrero.</dd><dd class="glos-donde">1 · Concepto</dd></div>
+            <div class="glos-item" data-termino="contrato"><dt class="glos-termino">Contrato de un endpoint</dt><dd class="glos-tecnica">Acuerdo sobre método, ruta, códigos y cuerpo de ida y vuelta.</dd><dd class="glos-vida">El menú del restaurante.</dd><dd class="glos-donde">1 · Concepto</dd></div>
+            <div class="glos-item" data-termino="codigo-estado"><dt class="glos-termino">Código de estado</dt><dd class="glos-tecnica">Número con el que el servidor resume el resultado: 200, 201, 204, 404, 500.</dd><dd class="glos-vida">El semáforo del parqueadero.</dd><dd class="glos-donde">1 y 2 · Concepto</dd></div>
+            <div class="glos-item" data-termino="rest-controller"><dt class="glos-termino"><code>@RestController</code></dt><dd class="glos-tecnica">Anotación que convierte una clase en atención de peticiones HTTP y sus retornos en JSON.</dd><dd class="glos-vida">La recepción de un edificio.</dd><dd class="glos-donde">1 · Aplicación</dd></div>
+            <div class="glos-item" data-termino="path-variable"><dt class="glos-termino"><code>@PathVariable</code></dt><dd class="glos-tecnica">Toma un pedazo variable de la ruta y lo entrega como parámetro.</dd><dd class="glos-vida">El número del apartamento en una dirección.</dd><dd class="glos-donde">1 · Aplicación</dd></div>
+            <div class="glos-item" data-termino="response-entity"><dt class="glos-termino"><code>ResponseEntity</code></dt><dd class="glos-tecnica">Objeto que reúne código, encabezados y cuerpo de una respuesta.</dd><dd class="glos-vida">Un sobre certificado con la carta y su sello.</dd><dd class="glos-donde">1 y 2 · Aplicación</dd></div>
+            <div class="glos-item" data-termino="inyeccion"><dt class="glos-termino">Inyección por constructor</dt><dd class="glos-tecnica">Spring crea las dependencias y las pasa por el constructor.</dd><dd class="glos-vida">El restaurante recibe verduras del proveedor.</dd><dd class="glos-donde">1 · ProductoController</dd></div>
+            <div class="glos-item" data-termino="delete-204"><dt class="glos-termino"><code>DELETE</code> y <code>204</code></dt><dd class="glos-tecnica">Método para eliminar y código que confirma sin devolver cuerpo.</dd><dd class="glos-vida">“Cancelada”, y cuelgan.</dd><dd class="glos-donde">2 · Concepto</dd></div>
+            <div class="glos-item" data-termino="idempotencia"><dt class="glos-termino">Idempotencia</dt><dd class="glos-tecnica">Repetir una operación deja el servidor igual que hacerla una vez.</dd><dd class="glos-vida">Apagar una luz que ya está apagada.</dd><dd class="glos-donde">2 · Concepto</dd></div>
+            <div class="glos-item" data-termino="excepcion"><dt class="glos-termino">Excepción propia</dt><dd class="glos-tecnica">Clase que hereda de <code>RuntimeException</code> para nombrar un error del negocio.</dd><dd class="glos-vida">Un formato de reclamo con nombre propio.</dd><dd class="glos-donde">2 · Aplicación</dd></div>
+            <div class="glos-item" data-termino="advice"><dt class="glos-termino"><code>@RestControllerAdvice</code> y <code>@ExceptionHandler</code></dt><dd class="glos-tecnica">Atienden excepciones de todos los controladores y las convierten en respuestas HTTP.</dd><dd class="glos-vida">La oficina de atención al cliente.</dd><dd class="glos-donde">2 · ManejadorErrores</dd></div>
+            <div class="glos-item" data-termino="atomic-long"><dt class="glos-termino"><code>AtomicLong</code></dt><dd class="glos-tecnica">Número que se lee y aumenta en una operación segura entre hilos.</dd><dd class="glos-vida">El dispensador de turnos del banco.</dd><dd class="glos-donde">2 · Consecutivo</dd></div>
+            <div class="glos-item" data-termino="actualizacion"><dt class="glos-termino">Actualización pesimista y optimista</dt><dd class="glos-tecnica">Pesimista: cambia al confirmar; optimista: cambia primero y revierte si falla.</dd><dd class="glos-vida">Esperar el recibo o irse y volver si llaman.</dd><dd class="glos-donde">3 · Concepto y límites</dd></div>
+            <div class="glos-item" data-termino="http-error"><dt class="glos-termino"><code>HttpErrorResponse</code></dt><dd class="glos-tecnica">Objeto con el código en <code>status</code> y el cuerpo en <code>error</code>.</dd><dd class="glos-vida">La carta de rechazo del banco.</dd><dd class="glos-donde">3 · mis-pedidos.ts</dd></div>
+          </dl></div>
+        </section>
+
+        <section class="section view" id="documentacion" data-accent="1" data-layout="canvas" data-escena="consulta" hidden>
+          <div class="sec-head"><span class="sec-n">Consultar</span><h2 class="sec-t">Documentación para profundizar</h2></div>
+          <div class="body"><ul class="docs">
+            <li><div class="doc-meta"><span class="doc-fuente">Spring Framework</span><span class="doc-tipo">Documentación oficial</span><span class="doc-idioma">Inglés</span></div><a class="doc-titulo" href="https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-advice.html" target="_blank" rel="noopener">Controller Advice</a><p class="doc-que-leer">Lee la página completa. Busca cómo <code>@RestControllerAdvice</code> aplica sus manejadores a todos los controladores.</p></li>
+            <li><div class="doc-meta"><span class="doc-fuente">Spring Framework</span><span class="doc-tipo">Documentación oficial</span><span class="doc-idioma">Inglés</span></div><a class="doc-titulo" href="https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-exceptionhandler.html" target="_blank" rel="noopener">Exceptions · @ExceptionHandler</a><p class="doc-que-leer">Lee “Exception Mapping” y “Return Values”. Compáralos con <code>noEncontrado</code>.</p></li>
+            <li><div class="doc-meta"><span class="doc-fuente">Angular</span><span class="doc-tipo">Documentación oficial</span><span class="doc-idioma">Inglés</span></div><a class="doc-titulo" href="https://angular.dev/guide/http/making-requests" target="_blank" rel="noopener">Making HTTP requests</a><p class="doc-que-leer">Lee “Mutating server state” y “Handling request failure”: son <code>delete</code> y el camino <code>error</code>.</p></li>
+            <li><div class="doc-meta"><span class="doc-fuente">Domini Code</span><span class="doc-tipo">Video</span><span class="doc-idioma">Español</span></div><a class="doc-titulo" href="https://www.youtube.com/watch?v=xtcm44YcJO8" target="_blank" rel="noopener">Cómo utilizar HTTP DELETE en Angular</a><p class="doc-que-leer">Quédate con <code>http.delete</code> y la suscripción; compara cuándo actualiza la pantalla.</p></li>
+            <li><div class="doc-meta"><span class="doc-fuente">SACAViX Tech</span><span class="doc-tipo">Video</span><span class="doc-idioma">Español</span></div><a class="doc-titulo" href="https://www.youtube.com/watch?v=oNDQ89F_RXk" target="_blank" rel="noopener">CRUD / REST en Spring Boot</a><p class="doc-que-leer">Ubica el <code>@DeleteMapping</code> y compara su código y el caso inexistente con el contrato <code>204</code>/<code>404</code>.</p></li>
+            <li><div class="doc-meta"><span class="doc-fuente">Sporcle · ChampyTech</span><span class="doc-tipo">Práctica interactiva</span><span class="doc-idioma">Inglés</span></div><a class="doc-titulo" href="https://www.sporcle.com/games/ChampyTech/http-status-codes-meaning/results" target="_blank" rel="noopener">HTTP Status Codes Meaning Quiz</a><p class="doc-que-leer">Practica especialmente <code>204</code>, <code>404</code>, <code>409</code> y <code>500</code>.</p></li>
+          </ul><p class="doc-foot">© 2026 Ana Alvarado · Educadora Tech &amp; Desarrolladora Full Stack · Todos los derechos reservados · linkedin.com/in/ana-alvarado-instructora-full-stack</p></div>
+        </section>
+      </div>
+      <nav class="view-controls" id="viewControls" aria-label="Navegación entre secciones"><button class="view-btn" id="prevView" type="button" aria-label="Sección anterior">←</button><span class="view-position" id="viewPosition" aria-live="polite">Portada</span><button class="view-btn" id="nextView" type="button" aria-label="Sección siguiente">→</button></nav>
+    </main>
+  </div>
+  <div class="watermark" aria-hidden="true">© 2026 ANA ALVARADO</div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/line-numbers/prism-line-numbers.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.9.1/mermaid.min.js"></script>
+  <script src="anaclase-v12.js"></script>
+</body>
+</html>
